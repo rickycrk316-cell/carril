@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Carril · Club Náutico</title>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Barlow:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#04182B}
+a{color:#E9F7F8}a:hover{color:#7FE6EF}
+.btn{transition:transform .15s,filter .2s}.btn:hover{transform:translateY(-1px);filter:brightness(1.12)}
+.stack{background:#0A3C63 url(img/textura-agua.webp) 0% 20%/140% auto no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent;animation:agua 18s ease-in-out infinite alternate}
+@keyframes agua{to{background-position:100% 80%}}
+@media (prefers-reduced-motion:reduce){.stack{animation:none}}
+.thin{color:transparent;-webkit-text-stroke:2px #E9F7F8}
+@media (max-width:980px){.solo-ancho{display:none !important}.foto{object-position:70% 50% !important}}
+.rollo{-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
+.cinta{animation:subir 28s linear infinite}.rollo:hover .cinta{animation-play-state:paused}
+@keyframes subir{to{transform:translateY(-50%)}}
+@media (prefers-reduced-motion:reduce){.cinta{animation:none}}
+.pista{--paso:clamp(170px,24vw,335px)}
+.tarjeta{will-change:transform}
+.latido{animation:latido 1.6s ease-in-out infinite}
+@keyframes latido{0%,70%,100%{transform:rotate(-4deg) scale(1)}14%{transform:rotate(-4deg) scale(1.06)}28%{transform:rotate(-4deg) scale(1)}42%{transform:rotate(-4deg) scale(1.045)}}
+@media (prefers-reduced-motion:reduce){.latido{animation:none}}
+button:focus-visible{outline:3px solid #3FD0E0;outline-offset:3px}
+@media (max-width:520px){.thin{-webkit-text-stroke-width:1.5px}}
+/* ===== Celular: secciones compactas, cada bloque clave en una sola pantalla ===== */
+@media (max-width:600px){
+#top{min-height:620px !important}
+section:not(#top):not(#contratar){position:relative;padding-top:46px !important;padding-bottom:34px !important}
+/* carrilera entre secciones */
+section:not(#top):not(#contratar)::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:repeating-linear-gradient(90deg,transparent 0 11px,rgba(4,24,43,.85) 11px 14px),repeating-linear-gradient(90deg,#FF5A36 0 56px,#F4F7F8 56px 112px,#2C7BE5 112px 168px,#F4F7F8 168px 224px)}
+section h2{font-size:34px !important}
+section h2 + p{margin-top:12px !important;margin-bottom:22px !important;font-size:16px !important}
+/* Carril: cuatro bloques en dos columnas */
+#manifiesto > div{gap:16px !important}
+#manifiesto > div > p:not(.stack){font-size:16px !important}
+#manifiesto > div > div{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:10px !important;margin-top:6px !important}
+#manifiesto > div > div > div{padding:14px !important;gap:8px !important}
+#manifiesto > div > div b{font-size:30px !important}
+/* Lista de herramientas */
+#herramientas > div > div > div{padding:14px 0 !important;gap:6px 12px !important}
+#herramientas > div > div > div > span:first-child{width:24px !important;font-size:34px !important}
+#herramientas > div > div > div > h3{flex:1 1 0 !important;font-size:26px !important}
+#herramientas > div > div > div > p{flex:1 1 100% !important;font-size:15px !important}
+#herramientas > div > div > div > span:last-child{display:none}
+#herramientas > div > p:last-child{margin-top:32px !important;font-size:40px !important}
+/* Galería en una pantalla */
+#cronometro{padding-top:20px !important;padding-bottom:10px !important}
+#cronometro h2{font-size:27px !important}
+.pista{height:336px !important;margin-top:0 !important;--esc:.64}
+.tarjeta{top:2px !important;transform-origin:50% 0}
+#cronometro > div:last-child{padding-top:0 !important;gap:8px !important}
+#cronometro > div:last-child > div:first-child{min-height:86px !important;flex-basis:100% !important}
+#cronometro > div:last-child p{font-size:13.5px !important;line-height:1.35 !important;margin-top:0 !important}
+#cronometro > div:last-child > div:first-child > p:last-child{font-size:11px !important;color:#8FB3BD}
+#cronometro button{width:44px !important;height:44px !important}
+#cronometro > div:last-child > div:last-child{margin:0 auto}
+/* Propuesta en una pantalla */
+#precios{padding-top:20px !important;padding-bottom:12px !important}
+#precios h2{font-size:26px !important}
+#precios > div > p{display:none}
+#precios > div > div{gap:10px !important;margin-top:10px}
+#precios > div > div > div:first-child > div{padding-top:3px !important;padding-bottom:3px !important;font-size:14px !important}
+#precios > div > div > div:first-child > div:first-child{font-size:11px !important}
+#precios > div > div > div:first-child s{font-size:inherit}
+#precios > div > div > div:first-child > div:nth-last-child(2) s{font-size:28px !important}
+#precios > div > div > div:first-child > p{margin-top:6px !important;font-size:11px !important;line-height:1.35}
+#precios > div > div > div:last-child{gap:10px !important}
+.latido{max-width:250px !important;padding:7px 14px !important;border-radius:16px !important}
+.latido s{font-size:16px !important}
+.latido div{margin-top:0 !important}
+.latido div:nth-of-type(1){font-size:54px !important}
+.latido div:nth-of-type(2){font-size:16px !important}
+.latido div:nth-of-type(3){font-size:13px !important}
+#precios a{min-height:40px !important;font-size:15px !important}
+/* Resto */
+#roles > div > div{gap:16px !important}
+#roles > div > div > div{padding-top:16px !important}
+#roles h3,#seguridad h3{font-size:26px !important}
+#seguridad > div > div{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:16px !important}
+#seguridad > div > div p{font-size:14px !important}
+#preguntas > div{gap:8px !important}
+#preguntas h2{flex-basis:auto !important}
+#preguntas > div > div > div{padding:14px 0 !important}
+#preguntas h3{font-size:17px !important}
+#preguntas p{font-size:15px !important}
+#contratar{padding-bottom:48px !important}
+}
+</style>
+
+<style>img{max-width:100%}img.foto{max-width:none}</style>
+</head>
+<body>
+<div id="raiz"></div>
+<template id="molde">
+<div style="background: #04182B; color: #E9F7F8; font-family: Barlow, system-ui, sans-serif; font-size: 18px; line-height: 1.55">
+
+<header style="position: absolute; left: 0; right: 0; top: 0; z-index: 5">
+  <div style="max-width: 1240px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px">
+    <a href="#top" style="display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: 'Bebas Neue', Impact, sans-serif; font-size: 30px; letter-spacing: .04em">
+      <svg width="26" height="20" viewBox="0 0 26 20" fill="#E9F7F8" aria-hidden="true"><rect y="0" width="26" height="4"></rect><rect y="8" width="26" height="4"></rect><rect y="16" width="26" height="4"></rect></svg>
+      Carril<span style="font-family: Barlow, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding-left: 10px; border-left: 1px solid rgba(233,247,248,.5)">Club Náutico</span>
+    </a>
+    <nav class="solo-ancho" style="display: flex; gap: 12px; font-size: 15px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase">
+      <a href="#herramientas" style="text-decoration: none; padding: 10px 8px">Herramientas</a>
+      <a href="#cronometro" style="text-decoration: none; padding: 10px 8px">Tests</a>
+      <a href="#seguridad" style="text-decoration: none; padding: 10px 8px">Seguridad</a>
+      <a href="#precios" style="text-decoration: none; padding: 10px 8px">Propuesta</a>
+      <a href="#preguntas" style="text-decoration: none; padding: 10px 8px">Preguntas</a>
+    </nav>
+    <a class="btn" href="#precios" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; border-radius: 6px; background: #3FD0E0; color: #04182B; font-weight: 600; font-size: 16px; text-decoration: none">Ver propuesta</a>
+  </div>
+</header>
+
+<section id="top" style="position: relative; min-height: 900px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end">
+  <img class="foto" src="img/portada-4k.jpeg" alt="" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%">
+  <div style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: linear-gradient(90deg, rgba(4,24,43,.86) 0%, rgba(4,24,43,.74) 48%, rgba(4,24,43,.4) 64%, rgba(4,24,43,.1) 100%),linear-gradient(180deg, rgba(4,24,43,.35), rgba(4,24,43,0) 30%, rgba(4,24,43,.2) 60%, rgba(4,24,43,.92))"></div>
+  <div class="solo-ancho rollo" aria-hidden="true" style="position: absolute; z-index: 1; top: 90px; bottom: 210px; right: max(20px, calc(50% - 600px)); width: 270px; overflow: hidden">
+    <div class="cinta" style="display: flex; flex-direction: column">
+      <sc-for list="{{ tests }}" as="t" hint-placeholder-count="10">
+        <div style="flex: none; box-sizing: border-box; margin-bottom: 14px; padding: 18px 20px; border-radius: 10px; background: rgba(4,24,43,.72); border: 1px solid rgba(233,247,248,.14)">
+          <div style="font-family: 'Bebas Neue', Impact, sans-serif; font-size: 22px; letter-spacing: .06em; color: #3FD0E0">Test · {{ t.prueba }}</div>
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; margin-top: 14px; font-variant-numeric: tabular-nums">
+            <div><div style="font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #B9D3D9">Tiempo</div><div style="font-size: 20px; font-weight: 600">{{ t.tiempo }}</div></div>
+            <div><div style="font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #B9D3D9">Ritmo</div><div style="font-size: 20px; font-weight: 600">{{ t.ritmo }} /100 m</div></div>
+            <div><div style="font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #B9D3D9">Carril</div><div style="font-size: 20px; font-weight: 600">{{ t.carril }}</div></div>
+            <div><div style="font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #B9D3D9">Mejora</div><div style="font-size: 20px; font-weight: 600">{{ t.mejora }}</div></div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+  <div style="position: relative; width: 100%; max-width: 1240px; box-sizing: border-box; margin: 0 auto; padding: 120px 20px 64px; display: flex; flex-direction: column; gap: 28px">
+    <h1 style="margin: 0; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: clamp(67px, 13.5vw, 200px); line-height: .86; text-transform: uppercase">
+      <span style="display: block">Cada carril.</span>
+      <span style="display: block; color: #3FD0E0">Cada tiempo.</span>
+      <span style="display: block">Un sistema.</span>
+    </h1>
+    <div style="display: flex; flex-wrap: wrap; gap: 24px 40px; align-items: flex-end; justify-content: space-between; border-top: 1px solid rgba(233,247,248,.14); padding-top: 24px">
+      <p style="margin: 0; max-width: 48ch; font-size: 18px; font-weight: 500; color: #FFFFFF">El sistema del Club Náutico: asistencias, analíticas de entrenamientos por carril, tests de agua y el portal de cada nadador, desde el celular.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px">
+        <a class="btn" href="#precios" style="display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 6px; background: #3FD0E0; color: #04182B; font-weight: 600; font-size: 16px; text-decoration: none">Ver propuesta<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+        <a class="btn" href="#herramientas" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 6px; border: 1.5px solid rgba(233,247,248,.5); color: #E9F7F8; font-weight: 600; font-size: 16px; text-decoration: none">Ver herramientas</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="manifiesto" style="background: #EEE8DC; color: #0B2236; padding: 100px 20px 120px">
+  <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 28px; text-align: center">
+    <p class="stack" aria-hidden="true" style="margin: 0; font-family: 'Bebas Neue', Impact, sans-serif; font-size: clamp(120px, 40vw, 520px); line-height: .85; text-transform: uppercase; white-space: nowrap">Carril</p>
+    <h2 style="margin: 0; max-width: 24ch; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: clamp(42px, 6vw, 88px); line-height: .95; text-transform: uppercase; text-wrap: balance">SE ACABÓ PAGAR HORAS EXTRAS PARA PASAR TIEMPOS</h2>
+    <p style="margin: 0; max-width: 60ch; font-size: 20px; color: #3F5468">Los tiempos se anotan al borde de la piscina, no al día siguiente. Carril guarda cada dato del Club Náutico en el momento y lo ordena para el profe, el nadador y su familia.</p>
+    <div style="align-self: stretch; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 36px; text-align: left">
+      <div style="display: flex; flex-direction: column; gap: 14px; padding: 30px 28px 34px; border-radius: 10px; background: #04182B; color: #E9F7F8"><span style="font-size: 15px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #B9D3D9">Herramientas</span><b style="font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: clamp(56px, 5vw, 72px); line-height: .95; text-transform: uppercase; color: #3FD0E0">5</b></div>
+      <div style="display: flex; flex-direction: column; gap: 14px; padding: 30px 28px 34px; border-radius: 10px; background: #04182B; color: #E9F7F8"><span style="letter-spacing: 0.08em; text-transform: uppercase"><span style="line-height: 0.95; font-size: 15px"><font color="#b9d3d9"><b>Lugar<br></b></font></span><span style="color: rgb(63, 208, 224); font-size: clamp(56px, 5vw, 72px); font-weight: 400; font-family: &quot;Bebas Neue&quot;, Impact, sans-serif; line-height: 0.95">Uno solo</span></span></div>
+      <div style="display: flex; flex-direction: column; gap: 14px; padding: 30px 28px 34px; border-radius: 10px; background: #04182B; color: #E9F7F8"><span style="font-size: 15px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #B9D3D9">Instalación</span><b style="font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: clamp(56px, 5vw, 72px); line-height: .95; text-transform: uppercase; color: #3FD0E0">Ninguna</b></div>
+      <div style="display: flex; flex-direction: column; gap: 14px; padding: 30px 28px 34px; border-radius: 10px; background: #04182B; color: #E9F7F8"><span style="font-size: 15px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #B9D3D9">Dispositivo</span><b style="font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: clamp(56px, 5vw, 72px); line-height: .95; text-transform: uppercase; color: #3FD0E0">Cualquier celular</b></div>
+    </div>
+  </div>
+</section>
+
+<section id="herramientas" style="padding: 130px 20px">
+  <div style="max-width: 1200px; margin: 0 auto">
+    <h2 style="margin: 0; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: clamp(40px, 5.8vw, 76px); line-height: .95; text-transform: uppercase; text-align: center; text-wrap: balance">CINCO HERRAMIENTAS EN LA MISMA PÁGINA</h2>
+    <p style="margin: 18px auto 56px; max-width: 62ch; font-size: 22px; line-height: 1.45; color: #B9D3D9; text-align: center; text-wrap: balance">Cada una resuelve un momento del entrenamiento en el Club Náutico. Todas comparten los mismos nadadores.</p>
+    <div style="display: flex; flex-direction: column; border-top: 1px solid rgba(233,247,248,.14)">
+      <div style="display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; padding: 26px 0; border-bottom: 1px solid rgba(233,247,248,.14)"><span style="width: 66px; font-family: 'Bebas Neue', Impact, sans-serif; font-size: 54px; line-height: 1; color: #3FD0E0">1</span><h3 style="flex: 1 1 220px; margin: 0; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: 34px; line-height: 1; text-transform: uppercase">Asistencias</h3><p style="flex: 2 1 280px; margin: 0; color: #B9D3D9">Reportes inmediatos. Quién vino, quién llegó tarde y las notas del día, sincronizado entre profesores todo en una misma plataforma.&nbsp;</p><span style="font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 8px 10px; border: 1px solid rgba(233,247,248,.14); border-radius: 4px; color: #CFE6EA">Profesores</span></div>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; padding: 26px 0; border-bottom: 1px solid rgba(233,247,248,.14)"><span style="width: 66px; font-family: 'Bebas Neue', Impact, sans-serif; font-size: 54px; line-height: 1; color: #3FD0E0">2</span><h3 style="flex: 1 1 220px; margin: 0; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: 34px; line-height: 1; text-transform: uppercase">Entrenamientos</h3><p style="flex: 2 1 280px; margin: 0; color: #B9D3D9">Analíticas de entrenamiento. Quién se está parando, a que ritmo deberían ir, todo sincronizado con sus mejores tiempos. Ya no es necesario adivinar quien lo está haciendo bien y quién lo está haciendo muy lento.&nbsp;</p><span style="font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 8px 10px; border: 1px solid rgba(233,247,248,.14); border-radius: 4px; color: #CFE6EA">Profesores</span></div>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; padding: 26px 0; border-bottom: 1px solid rgba(233,247,248,.14)"><span style="width: 66px; font-family: 'Bebas Neue', Impact, sans-serif; font-size: 54px; line-height: 1; color: #3FD0E0">3</span><h3 style="flex: 1 1 220px; margin: 0; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: 34px; line-height: 1; text-transform: uppercase">Tests de agua</h3><p style="flex: 2 1 280px; margin: 0; color: #B9D3D9">Salidas, pases, splits. SIN CUADERNOS, sin que se pierda un solo tiempo, todo desde la tablet o el celular.&nbsp;</p><span style="font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 8px 10px; border: 1px solid rgba(233,247,248,.14); border-radius: 4px; color: #CFE6EA">Profesores</span></div>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; padding: 26px 0; border-bottom: 1px solid rgba(233,247,248,.14)"><span style="width: 66px; font-family: 'Bebas Neue', Impact, sans-serif; font-size: 54px; line-height: 1; color: #3FD0E0">4</span><h3 style="flex: 1 1 220px; margin: 0; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: 34px; line-height: 1; text-transform: uppercase">Portal del nadador</h3><p style="flex: 2 1 280px; margin: 0; color: #B9D3D9">Al fin podemos mostrar a los padres todo el trabajo que se hace en el club. Mejores tiempos, tests, antropometrias. Toda la historia del nadador en el club en un solo portal&nbsp;</p><span style="font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 8px 10px; border: 1px solid rgba(233,247,248,.14); border-radius: 4px; color: #CFE6EA">Nadadores</span></div>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; padding: 26px 0; border-bottom: 1px solid rgba(233,247,248,.14)"><span style="width: 66px; font-family: 'Bebas Neue', Impact, sans-serif; font-size: 54px; line-height: 1; color: #3FD0E0">5</span><h3 style="flex: 1 1 220px; margin: 0; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: 34px; line-height: 1; text-transform: uppercase">Récords del club</h3><p style="flex: 2 1 280px; margin: 0; color: #B9D3D9">Récords y Top 10 en 25 y 50 m, relevos y aguas abiertas. Todo con tiempos oficiales de la FENA</p><span style="font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 8px 10px; border: 1px solid rgba(233,247,248,.14); border-radius: 4px; color: #CFE6EA">Todos</span></div>
+    </div>
+    <p style="margin: 90px 0 0; font-family: 'Bebas Neue', Impact, sans-serif; font-size: clamp(52px, 8.4vw, 124px); line-height: .92; text-transform: uppercase; text-align: center; text-wrap: balance"><span style="display: block">Menos horas extras,</span><span style="display: block; color: #3FD0E0">mejor experiencia de los profesores y nadadores</span></p>
+  </div>
+</section>
+
+<section id="cronometro" style="padding: 130px 0; background: linear-gradient(180deg, #04182B, #072640)">
+  <div style="max-width: 1240px; margin: 0 auto; padding: 0 20px">
+    <h2 style="margin: 0 auto; max-width: 19ch; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: clamp(54px, 9vw, 136px); line-height: .88; text-transform: uppercase; text-align: center; text-wrap: balance">Así funcionan las cinco herramientas</h2>
+  </div>
+
+  <div class="pista" onMouseEnter="{{ entra }}" onMouseLeave="{{ sale }}" onPointerDown="{{ toca }}" onPointerUp="{{ suelta }}" aria-label="Galería de herramientas" style="position: relative; height: 560px; overflow: hidden; perspective: 1600px; touch-action: pan-y; user-select: none; margin-top: 24px">
+
+    <article class="tarjeta" style="position: absolute; left: 50%; top: 52px; width: min(340px, 76vw); box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; padding: 14px 14px 18px; border-radius: 22px; background: #0A2C48; box-shadow: 0 40px 70px -35px rgba(0,0,0,.85); transform: {{ t0 }}; z-index: {{ z0 }}; filter: {{ f0 }}">
+      <div role="img" aria-label="Ejemplo de asistencias: gráfico semanal y lista del día con presentes, atrasos y faltas" style="height: 380px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; padding: 20px; border-radius: 16px; background: #0A2C48; font-size: 15px; font-variant-numeric: tabular-nums">
+        <div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #B9D3D9"><span>Asistencia · semana</span><span>Juvenil A</span></div>
+        <svg width="100%" height="130" viewBox="0 0 300 130" preserveAspectRatio="none" aria-hidden="true"><g fill="#3FD0E0"><rect x="14" y="26" width="34" height="84" rx="4"></rect><rect x="74" y="40" width="34" height="70" rx="4"></rect><rect x="134" y="14" width="34" height="96" rx="4"></rect><rect x="194" y="50" width="34" height="60" rx="4"></rect><rect x="254" y="20" width="34" height="90" rx="4"></rect></g><path d="M0 111H300" stroke="#B9D3D9" stroke-opacity=".4"></path></svg>
+        <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); text-align: center; margin-top: -10px; font-size: 12px; color: #B9D3D9"><span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span></div>
+        <div style="display: flex; justify-content: space-between; padding-top: 12px; border-top: 1px solid rgba(233,247,248,.14)"><span>Ana Pérez</span><b style="color: #3FD0E0">Presente</b></div>
+        <div style="display: flex; justify-content: space-between; padding-top: 12px; border-top: 1px solid rgba(233,247,248,.14)"><span>Luis Mora</span><b style="color: #FFC46B">Atraso</b></div>
+        <div style="display: flex; justify-content: space-between; padding-top: 12px; border-top: 1px solid rgba(233,247,248,.14)"><span>Sofía Ruiz</span><b style="color: #FF9A84">Faltó</b></div>
+      </div>
+      <h3 style="margin: 0; padding: 0 6px; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: 30px; line-height: 1; text-transform: uppercase">Asistencias</h3>
+    </article>
+
+    <article class="tarjeta" style="position: absolute; left: 50%; top: 52px; width: min(340px, 76vw); box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; padding: 14px 14px 18px; border-radius: 22px; background: #0A2C48; box-shadow: 0 40px 70px -35px rgba(0,0,0,.85); transform: {{ t1 }}; z-index: {{ z1 }}; filter: {{ f1 }}">
+      <div role="img" aria-label="Ejemplo de entrenamientos: tiempos de una serie de 100 metros comparados con el ritmo objetivo" style="height: 380px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; padding: 20px; border-radius: 16px; background: #0A2C48; font-size: 15px; font-variant-numeric: tabular-nums">
+        <div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #B9D3D9"><span>Serie 8 × 100 libre</span><span>Carril 3</span></div>
+        <div style="font-size: 13px; color: #B9D3D9">Ritmo objetivo <b style="color: #E9F7F8">1:15.0</b></div>
+        <svg width="100%" height="190" viewBox="0 0 300 190" preserveAspectRatio="none" aria-hidden="true"><g fill="#3FD0E0"><rect x="8" y="78" width="24" height="102" rx="3"></rect><rect x="44" y="72" width="24" height="108" rx="3"></rect><rect x="80" y="82" width="24" height="98" rx="3"></rect><rect x="116" y="68" width="24" height="112" rx="3"></rect></g><g fill="#FFC46B"><rect x="152" y="52" width="24" height="128" rx="3"></rect><rect x="188" y="40" width="24" height="140" rx="3"></rect></g><g fill="#FF9A84"><rect x="224" y="24" width="24" height="156" rx="3"></rect><rect x="260" y="10" width="24" height="170" rx="3"></rect></g><path d="M0 70H300" stroke="#E9F7F8" stroke-width="2" stroke-dasharray="6 5"></path></svg>
+        <div style="font-size: 12px; color: #B9D3D9">Barra más alta = repetición más lenta</div>
+        <div style="display: flex; justify-content: space-between; padding-top: 12px; border-top: 1px solid rgba(233,247,248,.14)"><span>Repetición 8</span><b style="color: #FF9A84">1:21.4 · +6.4 s</b></div>
+      </div>
+      <h3 style="margin: 0; padding: 0 6px; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: 30px; line-height: 1; text-transform: uppercase">Entrenamientos</h3>
+    </article>
+
+    <article class="tarjeta" style="position: absolute; left: 50%; top: 52px; width: min(340px, 76vw); box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; padding: 14px 14px 18px; border-radius: 22px; background: #0A2C48; box-shadow: 0 40px 70px -35px rgba(0,0,0,.85); transform: {{ t2 }}; z-index: {{ z2 }}; filter: {{ f2 }}">
+      <div role="img" aria-label="Ejemplo de test de agua: 400 metros libre en 5 minutos 12 segundos 4 décimas, con cuatro parciales" style="height: 380px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; padding: 20px; border-radius: 16px; background: #0A2C48; font-size: 15px; font-variant-numeric: tabular-nums">
+        <div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #B9D3D9"><span>Test · 400 libre</span><span>Carril 4</span></div>
+        <div style="font-weight: 600">Ana Pérez</div>
+        <div style="font-family: 'Bebas Neue', Impact, sans-serif; font-size: 78px; line-height: 1; color: #fff">5:12<span style="font-size: 40px; color: #3FD0E0">.4</span></div>
+        <div style="display: flex; justify-content: space-between; padding-top: 9px; border-top: 1px solid rgba(233,247,248,.14)"><span>100 m</span><b>1:16.8</b></div>
+        <div style="display: flex; justify-content: space-between; padding-top: 9px; border-top: 1px solid rgba(233,247,248,.14)"><span>200 m</span><b style="color: #3FD0E0">1:15.9</b></div>
+        <div style="display: flex; justify-content: space-between; padding-top: 9px; border-top: 1px solid rgba(233,247,248,.14)"><span>300 m</span><b>1:19.2</b></div>
+        <div style="display: flex; justify-content: space-between; padding-top: 9px; border-top: 1px solid rgba(233,247,248,.14)"><span>400 m</span><b>1:20.5</b></div>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: auto; font-weight: 600; text-align: center"><span style="padding: 9px 0; border-radius: 12px; background: rgba(233,247,248,.12)">Parcial</span><span style="padding: 9px 0; border-radius: 12px; background: #FF5A36; color: #04182B">Guardar</span></div>
+      </div>
+      <h3 style="margin: 0; padding: 0 6px; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: 30px; line-height: 1; text-transform: uppercase">Tests de agua</h3>
+    </article>
+
+    <article class="tarjeta" style="position: absolute; left: 50%; top: 52px; width: min(340px, 76vw); box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; padding: 14px 14px 18px; border-radius: 22px; background: #0A2C48; box-shadow: 0 40px 70px -35px rgba(0,0,0,.85); transform: {{ t3 }}; z-index: {{ z3 }}; filter: {{ f3 }}">
+      <div role="img" aria-label="Ejemplo del portal del nadador: progresión de 100 metros libre de 1 minuto 12 a 1 minuto 5" style="height: 380px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; padding: 20px; border-radius: 16px; background: #0A2C48; font-size: 15px; font-variant-numeric: tabular-nums">
+        <div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #B9D3D9"><span>Mi progreso</span><span>100 libre</span></div>
+        <div style="font-family: 'Bebas Neue', Impact, sans-serif; font-size: 62px; line-height: 1; color: #fff">1:05.3</div>
+        <div style="color: #3FD0E0; font-weight: 600">6.8 s menos que su primera marca</div>
+        <svg width="100%" height="140" viewBox="0 0 300 140" preserveAspectRatio="none" aria-hidden="true"><path d="M0 35H300M0 75H300M0 115H300" stroke="#B9D3D9" stroke-opacity=".18" fill="none"></path><path d="M8 18L64 40L120 36L176 74L232 92L292 118" fill="none" stroke="#3FD0E0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></path><g fill="#E9F7F8"><circle cx="8" cy="18" r="4"></circle><circle cx="64" cy="40" r="4"></circle><circle cx="120" cy="36" r="4"></circle><circle cx="176" cy="74" r="4"></circle><circle cx="232" cy="92" r="4"></circle><circle cx="292" cy="118" r="5"></circle></g></svg>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; font-size: 13px"><span style="padding: 5px 10px; border-radius: 4px; background: #3FD0E0; color: #04182B; font-weight: 600">Tiempos</span><span style="padding: 5px 10px; border-radius: 4px; background: rgba(233,247,248,.12)">Tests</span><span style="padding: 5px 10px; border-radius: 4px; background: rgba(233,247,248,.12)">Fuerza</span><span style="padding: 5px 10px; border-radius: 4px; background: rgba(233,247,248,.12)">Cuerpo</span></div>
+      </div>
+      <h3 style="margin: 0; padding: 0 6px; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: 30px; line-height: 1; text-transform: uppercase">Portal del nadador</h3>
+    </article>
+
+    <article class="tarjeta" style="position: absolute; left: 50%; top: 52px; width: min(340px, 76vw); box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; padding: 14px 14px 18px; border-radius: 22px; background: #0A2C48; box-shadow: 0 40px 70px -35px rgba(0,0,0,.85); transform: {{ t4 }}; z-index: {{ z4 }}; filter: {{ f4 }}">
+      <div role="img" aria-label="Ejemplo de récords del club: las cinco mejores marcas en 50 metros libre" style="height: 380px; box-sizing: border-box; display: flex; flex-direction: column; gap: 13px; padding: 20px; border-radius: 16px; background: #0A2C48; font-size: 15px; font-variant-numeric: tabular-nums">
+        <div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #B9D3D9"><span>Top 5 · 50 libre</span><span>Piscina 25 m</span></div>
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; border-radius: 10px; background: #E9F7F8; color: #04182B"><span><b>1</b>&nbsp;&nbsp;Nadadora A</span><b style="font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: 32px; line-height: 1">26.84</b></div>
+        <div style="display: flex; justify-content: space-between; padding: 12px 14px 0; border-top: 1px solid rgba(233,247,248,.14)"><span><b style="color: #3FD0E0">2</b>&nbsp;&nbsp;Nadadora B</span><b>27.31</b></div>
+        <div style="display: flex; justify-content: space-between; padding: 12px 14px 0; border-top: 1px solid rgba(233,247,248,.14)"><span><b style="color: #3FD0E0">3</b>&nbsp;&nbsp;Nadadora C</span><b>27.90</b></div>
+        <div style="display: flex; justify-content: space-between; padding: 12px 14px 0; border-top: 1px solid rgba(233,247,248,.14)"><span><b style="color: #3FD0E0">4</b>&nbsp;&nbsp;Nadadora D</span><b>28.12</b></div>
+        <div style="display: flex; justify-content: space-between; padding: 12px 14px 0; border-top: 1px solid rgba(233,247,248,.14)"><span><b style="color: #3FD0E0">5</b>&nbsp;&nbsp;Nadadora E</span><b>28.47</b></div>
+      </div>
+      <h3 style="margin: 0; padding: 0 6px; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: 30px; line-height: 1; text-transform: uppercase">Récords del club</h3>
+    </article>
+  </div>
+
+  <div style="max-width: 1240px; margin: 0 auto; padding: 20px 20px 0; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 28px">
+    <div style="flex: 1 1 320px; max-width: 560px; min-height: 120px">
+      <sc-if value="{{ es0 }}" hint-placeholder-val="{{ true }}"><p style="margin: 0; font-size: 22px; line-height: 1.45; text-wrap: pretty">Reportes inmediatos. Quién vino, quién llegó tarde y las notas del día, sincronizado entre profesores, todo en una misma plataforma.</p></sc-if>
+      <sc-if value="{{ es1 }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 22px; line-height: 1.45; text-wrap: pretty">Quién se está parando y a qué ritmo debería ir, sincronizado con sus mejores tiempos. Ya no es necesario adivinar quién va bien y quién va muy lento.</p></sc-if>
+      <sc-if value="{{ es2 }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 22px; line-height: 1.45; text-wrap: pretty">Salidas, pases y splits. Sin cuadernos y sin que se pierda un solo tiempo, todo desde la tablet o el celular.</p></sc-if>
+      <sc-if value="{{ es3 }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 22px; line-height: 1.45; text-wrap: pretty">Al fin podemos mostrar a los padres todo el trabajo del club. Mejores tiempos, tests y antropometrías: toda la historia del nadador en un solo portal.</p></sc-if>
+      <sc-if value="{{ es4 }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 22px; line-height: 1.45; text-wrap: pretty">Récords y Top 10 en 25 y 50 m, relevos y aguas abiertas. Todo con tiempos oficiales de la FENA.</p></sc-if>
+      <p style="margin: 12px 0 0; font-size: 14px; color: #8FB3BD">Pantallas con datos de ejemplo.</p>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px">
+    <button class="btn" type="button" onClick="{{ anterior }}" aria-label="Herramienta anterior" style="width: 56px; height: 56px; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid rgba(233,247,248,.4); background: #0A2C48; color: #E9F7F8; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+    <button class="btn" type="button" onClick="{{ alternar }}" aria-label="{{ etiquetaPausa }}" style="width: 56px; height: 56px; display: grid; place-items: center; border-radius: 50%; border: 0; background: #3FD0E0; color: #04182B; cursor: pointer"><sc-if value="{{ andando }}" hint-placeholder-val="{{ true }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg></sc-if><sc-if value="{{ detenido }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"></path></svg></sc-if></button>
+    <button class="btn" type="button" onClick="{{ siguiente }}" aria-label="Herramienta siguiente" style="width: 56px; height: 56px; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid rgba(233,247,248,.4); background: #0A2C48; color: #E9F7F8; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
+    <span aria-live="off" style="min-width: 48px; font-variant-numeric: tabular-nums; color: #B9D3D9">{{ contador }}</span>
+    </div>
+  </div>
+</section>
+
+<section id="roles" style="padding: 130px 20px">
+  <div style="max-width: 1200px; margin: 0 auto">
+    <h2 style="margin: 0; max-width: 16ch; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: clamp(48px, 7vw, 96px); line-height: .9; text-transform: uppercase">SISTEMA CENTRALIZADO</h2>
+    <p style="margin: 22px 0 56px; max-width: 54ch; color: #B9D3D9">Profesores y nadadores del Club Náutico escriben su usuario y su clave en la misma pantalla. Los récords están abiertos para todos.&nbsp; Usuarios diferenciados para total control&nbsp;</p>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px">
+      <div style="border-top: 1px solid rgba(233,247,248,.14); padding-top: 34px"><span style="font-family: 'Bebas Neue', Impact, sans-serif; font-size: 20px; letter-spacing: .08em; color: #3FD0E0">Profesores</span><h3 style="margin: 14px 0 0; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: 40px; line-height: 1; text-transform: uppercase">Todo a un toque</h3><p style="margin: 12px 0 0; color: #B9D3D9">Un panel con asistencias, entrenamientos y tests, la ficha de cada nadador, comparador de hasta 4 y armado de postas.</p></div>
+      <div style="border-top: 1px solid rgba(233,247,248,.14); padding-top: 34px"><span style="font-family: 'Bebas Neue', Impact, sans-serif; font-size: 20px; letter-spacing: .08em; color: #3FD0E0">Nadadores y familias</span><h3 style="margin: 14px 0 0; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: 40px; line-height: 1; text-transform: uppercase">Su propio portal</h3><p style="margin: 12px 0 0; color: #B9D3D9">Su ficha, sus marcas y su progreso, con su propia clave. Si la olvida, el entrenador le da un código temporal.</p></div>
+      <div style="border-top: 1px solid rgba(233,247,248,.14); padding-top: 34px"><span style="font-family: 'Bebas Neue', Impact, sans-serif; font-size: 20px; letter-spacing: .08em; color: #3FD0E0">Todo el club</span><h3 style="margin: 14px 0 0; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: 40px; line-height: 1; text-transform: uppercase">Récords abiertos</h3><p style="margin: 12px 0 0; color: #B9D3D9">Un enlace para compartir los récords y el Top 10, que se puede agregar a la pantalla de inicio.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="seguridad" style="padding: 130px 20px; background: #3FD0E0; color: #04182B">
+  <div style="max-width: 1200px; margin: 0 auto">
+    <h2 style="margin: 0; max-width: 16ch; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: clamp(48px, 7vw, 96px); line-height: .9; text-transform: uppercase">Datos de menores, bajo llave</h2>
+    <p style="margin: 22px 0 56px; max-width: 54ch; color: #0B3A4C">Cada nadador entra a lo suyo con su clave. Los profesores ven a los nadadores del Club Náutico. Solo los récords son abiertos.</p>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px">
+      <div style="border-top: 2px solid #04182B; padding-top: 16px"><h3 style="margin: 0; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: 30px; line-height: 1; text-transform: uppercase">Fichas cifradas</h3><p style="margin: 10px 0 0; color: #0B3A4C">Los datos de un nadador solo se abren con su clave.</p></div>
+      <div style="border-top: 2px solid #04182B; padding-top: 16px"><h3 style="margin: 0; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: 30px; line-height: 1; text-transform: uppercase">Freno a intrusos</h3><p style="margin: 10px 0 0; color: #0B3A4C">Los intentos de ingreso repetidos se bloquean solos.</p></div>
+      <div style="border-top: 2px solid #04182B; padding-top: 16px"><h3 style="margin: 0; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: 30px; line-height: 1; text-transform: uppercase">Celular compartido</h3><p style="margin: 10px 0 0; color: #0B3A4C">Al salir, el equipo no guarda la sesión de nadie.</p></div>
+      <div style="border-top: 2px solid #04182B; padding-top: 16px"><h3 style="margin: 0; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: 30px; line-height: 1; text-transform: uppercase">En la nube</h3><p style="margin: 10px 0 0; color: #0B3A4C">Sin instalar nada. Funciona en el navegador del celular.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="precios" style="padding: 130px 20px">
+  <div style="max-width: 1200px; margin: 0 auto">
+    <h2 style="margin: 0; max-width: 16ch; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: clamp(48px, 7vw, 96px); line-height: .9; text-transform: uppercase">Propuesta para el Club Náutico</h2>
+    <p style="margin: 22px 0 56px; max-width: 54ch; color: #B9D3D9">Todo el sistema, las 5 herramientas, en una sola cuota mensual.</p>
+    <div style="display: flex; flex-wrap: wrap; gap: 64px; align-items: center">
+      <div style="flex: 1.2 1 320px; min-width: 0; display: flex; flex-direction: column; font-variant-numeric: tabular-nums">
+        <div style="display: flex; justify-content: space-between; gap: 16px; padding-bottom: 12px; font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #8FB3BD"><span>Lo que está construido</span><span style="text-align: right">Valor estimado</span></div>
+        <div style="display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; border-top: 1px solid rgba(233,247,248,.14)"><span>Asistencias</span><s style="color: #B9D3D9; text-decoration-color: #FFD451; text-decoration-thickness: 2px">$1.200</s></div>
+        <div style="display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; border-top: 1px solid rgba(233,247,248,.14)"><span>Entrenamientos y analíticas</span><s style="color: #B9D3D9; text-decoration-color: #FFD451; text-decoration-thickness: 2px">$1.800</s></div>
+        <div style="display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; border-top: 1px solid rgba(233,247,248,.14)"><span>Tests de agua</span><s style="color: #B9D3D9; text-decoration-color: #FFD451; text-decoration-thickness: 2px">$1.650</s></div>
+        <div style="display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; border-top: 1px solid rgba(233,247,248,.14)"><span>Portal del nadador</span><s style="color: #B9D3D9; text-decoration-color: #FFD451; text-decoration-thickness: 2px">$2.850</s></div>
+        <div style="display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; border-top: 1px solid rgba(233,247,248,.14)"><span>Récords del club</span><s style="color: #B9D3D9; text-decoration-color: #FFD451; text-decoration-thickness: 2px">$950</s></div>
+        <div style="display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; border-top: 1px solid rgba(233,247,248,.14)"><span>Ingreso único, panel, roles y seguridad</span><s style="color: #B9D3D9; text-decoration-color: #FFD451; text-decoration-thickness: 2px">$1.550</s></div>
+        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-top: 18px; border-top: 2px solid #E9F7F8"><b>Total</b><s style="font-family: 'Bebas Neue', Impact, sans-serif; font-size: 40px; line-height: 1; text-decoration-color: #FFD451; text-decoration-thickness: 4px">$10.000</s></div>
+        <p style="margin: 18px 0 0; font-size: 14px; color: #8FB3BD">Estimación de lo que costaría desarrollar cada módulo a medida en Ecuador. Es un pago único de referencia, no un precio cobrado antes.</p>
+      </div>
+      <div style="flex: 1 1 320px; display: flex; flex-direction: column; align-items: center; gap: 34px">
+        <div class="latido" style="width: 100%; max-width: 440px; box-sizing: border-box; padding: 38px 34px 42px; border-radius: 28px; background: #FFD451; color: #14120A; transform: rotate(-4deg); box-shadow: 0 40px 70px -30px rgba(0,0,0,.75); text-align: center">
+          <s style="display: block; font-size: 30px; font-weight: 700; color: #4A3D0C; text-decoration-thickness: 3px">Valor de $10.000</s>
+          <div style="margin-top: 12px; font-family: 'Bebas Neue', Impact, sans-serif; font-size: clamp(120px, 14vw, 176px); line-height: .88">$200</div>
+          <div style="font-size: 32px; font-weight: 700; line-height: 1.2">al mes</div>
+          <div style="margin-top: 8px; font-size: 17px; font-weight: 600">Las cinco herramientas · IVA incluido</div>
+        </div>
+        <a class="btn" href="#contratar" style="display: flex; justify-content: center; align-items: center; min-height: 52px; width: 100%; max-width: 440px; border-radius: 6px; background: #3FD0E0; color: #04182B; font-weight: 700; font-size: 18px; text-decoration: none">Quiero el sistema para el Club Náutico</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="preguntas" style="padding: 130px 20px; background: #EEE8DC; color: #0B2236">
+  <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px">
+    <h2 style="flex: 1 1 320px; margin: 0; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: clamp(48px, 7vw, 96px); line-height: .9; text-transform: uppercase">Antes de lanzarte</h2>
+    <div style="flex: 1.4 1 420px; min-width: 0; display: flex; flex-direction: column">
+      <div style="border-top: 1.5px solid #0B2236; padding: 22px 0"><h3 style="margin: 0; font-size: 20px; font-weight: 700">¿Hay que instalar algo?</h3><p style="margin: 8px 0 0; color: #3F5468">No. Se abre en el navegador del celular o de la computadora.</p></div>
+      <div style="border-top: 1.5px solid #0B2236; padding: 22px 0"><h3 style="margin: 0; font-size: 20px; font-weight: 700">¿Qué pasa si se corta la señal en la piscina?</h3><p style="margin: 8px 0 0; color: #3F5468">En los tests de agua, si ya entraste, sigues tomando tiempos y se envían al volver la conexión. Para crear un test o entrar por primera vez necesitas internet.</p></div>
+      <div style="border-top: 1.5px solid #0B2236; padding: 22px 0"><h3 style="margin: 0; font-size: 20px; font-weight: 700">¿Pueden anotar varios profesores a la vez?</h3><p style="margin: 8px 0 0; color: #3F5468">Sí. Varios celulares trabajan en el mismo test con el mismo ID.</p></div>
+      <div style="border-top: 1.5px solid #0B2236; padding: 22px 0"><h3 style="margin: 0; font-size: 20px; font-weight: 700">¿Quién puede ver los datos de un nadador?</h3><p style="margin: 8px 0 0; color: #3F5468">El propio nadador con su clave y los profesores del Club Náutico. Los récords, con nombres y marcas, son abiertos.</p></div>
+      <div style="border-top: 1.5px solid #0B2236; border-bottom: 1.5px solid #0B2236; padding: 22px 0"><h3 style="margin: 0; font-size: 20px; font-weight: 700">¿Y si un nadador olvida su clave?</h3><p style="margin: 8px 0 0; color: #3F5468">El entrenador le genera un código temporal y el nadador elige una clave nueva.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contratar" style="position: relative; overflow: hidden; padding: 0 0 110px; background: #04182B">
+  <div style="position: relative">
+    <img src="img/cierre.webp" alt="Nadador impulsándose bajo el agua desde la pared" style="display: block; width: 100%; height: clamp(360px, 46.9vw, 780px); object-fit: cover">
+    <div style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: linear-gradient(180deg, rgba(4,24,43,0) 55%, #04182B 100%)"></div>
+  </div>
+  <div style="position: relative; max-width: 1200px; margin: -90px auto 0; padding: 0 20px">
+    <h2 style="margin: 0; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: clamp(64px, 11vw, 160px); line-height: .9; text-transform: uppercase"><span style="display: block">En sus marcas.</span><span class="thin" style="display: block">Listos.</span><span style="display: block">Carril.</span></h2>
+    <p style="margin: 22px 0 30px; max-width: 54ch; color: #CFE6EA">Conversemos sobre cómo seguir con el sistema en el Club Náutico.</p>
+    <div style="display: flex; flex-wrap: wrap; gap: 12px">
+      <span style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 6px; background: #3FD0E0; color: #04182B; font-weight: 600; font-size: 16px">WhatsApp: [TU NÚMERO]</span>
+      <span style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 6px; border: 1.5px solid rgba(233,247,248,.5); font-weight: 600; font-size: 16px">Correo: [TU CORREO]</span>
+    </div>
+  </div>
+</section>
+
+<footer style="border-top: 1px solid rgba(233,247,248,.14); padding: 34px 20px; color: #8FB3BD; font-size: 14px">
+  <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px"><span>Carril · Sistema del Club Náutico</span><span>Propuesta para el Club Náutico</span></div>
+</footer>
+</div>
+</template>
+<script>
+
+class DCLogic {
+  setState(s) { Object.assign(this.state, s); pinta(); }
+}
+let app, enlaces = [];
+function pinta() {
+  const v = app.renderVals();
+  for (const f of enlaces) f(v);
+}
+function prepara(raiz, v) {
+  raiz.querySelectorAll('sc-for').forEach((n) => {
+    const lista = v[n.getAttribute('list').replace(/[{} ]/g, '')] || [], como = n.getAttribute('as');
+    const html = n.innerHTML;
+    n.outerHTML = lista.map((it) => html.replace(new RegExp('\\{\\{ ?' + como + '\\.(\\w+) ?\\}\\}', 'g'), (m, k) => it[k])).join('');
+  });
+  const HUECO = /\{\{ ?(\w+) ?\}\}/g;
+  const llena = (t, val) => t.replace(HUECO, (m, k) => val[k] ?? '');
+  raiz.querySelectorAll('*').forEach((el) => {
+    if (el.tagName === 'SC-IF') {
+      const k = el.getAttribute('value').replace(/[{} ]/g, '');
+      el.removeAttribute('value');
+      enlaces.push((val) => { el.style.display = val[k] ? 'contents' : 'none'; });
+      return;
+    }
+    for (const a of [...el.attributes]) {
+      if (!a.value.includes('{{')) continue;
+      const molde = a.value;
+      if (a.name.startsWith('on')) {
+        const k = molde.replace(/[{} ]/g, '');
+        el.removeAttribute(a.name);
+        el.addEventListener(a.name.slice(2), (e) => app.renderVals()[k](e));
+      } else enlaces.push((val) => el.setAttribute(a.name, llena(molde, val)));
+    }
+    for (const n of el.childNodes) {
+      if (n.nodeType === 3 && n.nodeValue.includes('{{')) {
+        const molde = n.nodeValue;
+        enlaces.push((val) => { n.nodeValue = llena(molde, val); });
+      }
+    }
+  });
+}
+
+
+class Component extends DCLogic {
+  state = { i: 0, p: 0, andando: true };
+  componentDidMount() {
+    this.quieto = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (this.quieto) this.setState({ andando: false });
+    this.reloj = setInterval(() => {
+      if (this.state.andando && !this.encima) this.mover(1);
+    }, 4500);
+  }
+  componentWillUnmount() { clearInterval(this.reloj); cancelAnimationFrame(this.cuadro); }
+  // p es la posición continua del carrusel: todas las cartas recorren la misma curva cuadro a cuadro.
+  mover(paso) {
+    const destino = (this.destino || 0) + paso;
+    this.destino = destino;
+    const i = ((destino % 5) + 5) % 5;
+    cancelAnimationFrame(this.cuadro);
+    if (this.quieto) { this.setState({ i, p: destino }); return; }
+    const desde = this.state.p;
+    let inicio = null;
+    const dibuja = (ahora) => {
+      if (inicio === null) inicio = ahora;
+      const t = Math.min(1, (ahora - inicio) / 1100);
+      const suave = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      this.setState({ i, p: desde + (destino - desde) * suave });
+      if (t < 1) this.cuadro = requestAnimationFrame(dibuja);
+    };
+    this.cuadro = requestAnimationFrame(dibuja);
+  }
+  renderVals() {
+    if (!this.h) {
+      this.h = {
+        toca: (e) => { this.x = e.clientX; },
+        suelta: (e) => {
+          const dx = e.clientX - this.x;
+          if (Math.abs(dx) > 40) this.mover(dx < 0 ? 1 : -1);
+        },
+        anterior: () => this.mover(-1),
+        siguiente: () => this.mover(1),
+        alternar: () => this.setState({ andando: !this.state.andando }),
+        entra: () => { this.encima = true; },
+        sale: () => { this.encima = false; }
+      };
+    }
+    const andando = this.state.andando;
+    // Arco: d va de -2.5 a 2.5; las cartas se alejan, giran, suben y se oscurecen hacia los extremos.
+    // Cuando una carta sale por un borde se desvanece y entra por el otro, sin cruzar por el centro.
+    const arco = {};
+    for (let k = 0; k < 5; k++) {
+      const d = ((((k - this.state.p + 2.5) % 5) + 5) % 5) - 2.5;
+      const a = Math.abs(d);
+      const x = Math.sign(d) * (1.125 * a - 0.125 * a * a);
+      const y = 18 - 10 * a - 8 * a * a;
+      const escala = 1.06 - 0.23 * a + 0.01 * a * a;
+      const brillo = 1 - 0.325 * a + 0.025 * a * a;
+      const opaco = a <= 2 ? 1 : Math.max(0, (2.5 - a) / 0.5);
+      arco['t' + k] = 'translateX(-50%) translateX(calc(var(--paso) * ' + x.toFixed(4) + ')) translateY(' + y.toFixed(2) + 'px) rotateY(' + (d * 12).toFixed(2) + 'deg) scale(calc(' + escala.toFixed(4) + ' * var(--esc,1)))';
+      arco['z' + k] = 100 - Math.round(a * 20);
+      arco['f' + k] = 'brightness(' + brillo.toFixed(3) + ') opacity(' + opaco.toFixed(3) + ')';
+      arco['es' + k] = this.state.i === k;
+    }
+    // Tarjetas de la portada (datos de ejemplo). Se repiten dos veces para que el scroll no tenga corte.
+    const tests = [
+      { prueba: '400 m libre', tiempo: '5:12.4', ritmo: '1:18', carril: '4', mejora: '−3.1 s' },
+      { prueba: '100 m espalda', tiempo: '1:09.8', ritmo: '1:10', carril: '2', mejora: '−1.4 s' },
+      { prueba: '200 m combinado', tiempo: '2:31.6', ritmo: '1:16', carril: '3', mejora: '−2.7 s' },
+      { prueba: '50 m libre', tiempo: '27.4', ritmo: '0:55', carril: '1', mejora: '−0.6 s' },
+      { prueba: '200 m pecho', tiempo: '2:48.2', ritmo: '1:24', carril: '4', mejora: '−1.9 s' }
+    ];
+    arco.tests = tests.concat(tests);
+    return Object.assign(arco, this.h, {
+      andando,
+      detenido: !andando,
+      etiquetaPausa: andando ? 'Pausar galería' : 'Reproducir galería',
+      contador: (this.state.i + 1) + ' / 5'
+    });
+  }
+}
+
+app = new Component();
+const raiz = document.getElementById('raiz');
+raiz.append(document.getElementById('molde').content.cloneNode(true));
+prepara(raiz, app.renderVals());
+pinta();
+if (app.componentDidMount) app.componentDidMount();
+</script>
+</body>
+</html>
