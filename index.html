@@ -112,6 +112,24 @@ section h2 + p{margin-top:12px !important;margin-bottom:22px !important;font-siz
 #roles > div > div > div > p{display:none}
 .chips{display:flex !important;flex-wrap:wrap;gap:8px;margin-top:14px}
 .chips span{padding:7px 13px;border-radius:6px;background:rgba(63,208,224,.14);border:1px solid rgba(63,208,224,.45);font-size:19px;font-weight:600}
+/* Propuesta a pantalla completa: todos los tamaños siguen el alto del teléfono */
+html{scroll-snap-type:y proximity}
+#precios{box-sizing:border-box;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;scroll-snap-align:start;scroll-snap-stop:always;padding-top:calc(10px + 2.2dvh) !important;padding-bottom:2.4dvh !important}
+#precios > div{width:100%;flex:1;display:flex;flex-direction:column}
+#precios h2{font-size:min(5.8dvh,11vw) !important}
+#precios > div > div{flex:1 !important;flex-direction:column !important;flex-wrap:nowrap !important;align-items:stretch !important;justify-content:space-between !important;gap:1.6dvh !important;margin-top:1.6dvh !important}
+#precios > div > div > div{flex:0 0 auto !important}
+#precios > div > div > div:first-child > div{padding-top:.75dvh !important;padding-bottom:.75dvh !important;font-size:min(2.5dvh,4.2vw) !important;line-height:1.3}
+#precios > div > div > div:first-child > div:first-child{font-size:min(1.7dvh,3vw) !important}
+#precios > div > div > div:first-child > div:nth-last-child(2) s{font-size:min(5.6dvh,11vw) !important}
+#precios > div > div > div:first-child > p{margin-top:.8dvh !important;font-size:min(1.7dvh,3vw) !important;line-height:1.3}
+#precios > div > div > div:last-child{flex:1 0 auto !important;justify-content:center}
+#precios .latido{max-width:min(46dvh,84vw) !important;padding:1.6dvh 12px !important;border-radius:18px !important}
+#precios .latido s{font-size:min(2.8dvh,5.4vw) !important;line-height:1.3}
+#precios .latido div{margin-top:0 !important}
+#precios .latido div:nth-of-type(1){font-size:min(13dvh,28vw) !important;line-height:.9}
+#precios .latido div:nth-of-type(2){font-size:min(2.9dvh,5.8vw) !important;line-height:1.2}
+#precios .latido div:nth-of-type(3){font-size:min(2.1dvh,4vw) !important;line-height:1.4}
 /* Barra superior en una sola línea */
 header > div{padding:10px 14px !important;gap:8px !important}
 header > div > a:first-child{font-size:25px !important;gap:7px !important;white-space:nowrap;min-height:44px}
