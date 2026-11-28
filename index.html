@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <title>Carril · Club Náutico</title>
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Barlow:wght@400;500;600;700&amp;display=swap">
@@ -11,17 +13,27 @@
 body{margin:0;background:#04182B}
 a{color:#E9F7F8}a:hover{color:#7FE6EF}
 .btn{transition:transform .15s,filter .2s}.btn:hover{transform:translateY(-1px);filter:brightness(1.12)}
-.stack{background:#0A3C63 url(img/textura-agua.webp) 0% 20%/140% auto no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent;animation:agua 18s ease-in-out infinite alternate}
-@keyframes agua{to{background-position:100% 80%}}
-@media (prefers-reduced-motion:reduce){.stack{animation:none}}
+/* «Carril» con agua: texto negro sobre blanco, la textura encima con mix-blend-mode:screen (solo se ve dentro de las letras)
+   y un velo del color del fondo con darken. La textura se mueve con transform (compositor), no con background-position. */
+.agua{position:relative;display:block;isolation:isolate;background:#fff}
+.agua-cap{position:absolute;left:1px;top:1px;right:1px;bottom:1px;overflow:hidden;pointer-events:none}
+.stack{color:#000;background:none;margin:0}
+.agua-tex{position:absolute;left:0;top:0;width:140%;aspect-ratio:1/1;background:#0A3C63 url(img/textura-agua.webp) 0 0/100% 100% no-repeat;mix-blend-mode:screen;pointer-events:none;will-change:transform;transform:translate(0,-14.2857%);animation:agua 18s ease-in-out infinite alternate}
+.agua-velo{position:absolute;left:0;top:0;right:0;bottom:0;background:#EEE8DC;mix-blend-mode:darken;pointer-events:none}
+@keyframes agua{to{transform:translate(-28.5714%,-57.1429%)}}
+@media (prefers-reduced-motion:reduce){.agua-tex{animation:none}}
 .thin{color:transparent;-webkit-text-stroke:2px #E9F7F8}
 @media (max-width:980px){.solo-ancho{display:none !important}.foto{object-position:70% 50% !important}}
 .rollo{-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
-.cinta{animation:subir 28s linear infinite}.rollo:hover .cinta{animation-play-state:paused}
+.cinta{will-change:transform;animation:subir 28s linear infinite}.rollo:hover .cinta{animation-play-state:paused}
 @keyframes subir{to{transform:translateY(-50%)}}
 @media (prefers-reduced-motion:reduce){.cinta{animation:none}}
 .pista{--paso:clamp(170px,24vw,335px)}
-.tarjeta{will-change:transform}
+.tarjeta{will-change:transform;position:absolute;left:50%;top:52px;width:min(340px,76vw);box-sizing:border-box;display:flex;flex-direction:column;gap:16px;padding:14px 14px 18px;border-radius:22px;background:#0A2C48;box-shadow:0 40px 70px -35px rgba(0,0,0,.85)}
+/* El oscurecido de las tarjetas lejanas es una capa negra con opacity (antes era filter:brightness) */
+.vela{position:absolute;left:0;top:0;right:0;bottom:0;border-radius:inherit;background:#000;opacity:var(--v,0);pointer-events:none}
+/* Secciones fuera de pantalla: sus animaciones CSS quedan en pausa (lo marca un IntersectionObserver) */
+.fuera,.fuera::before,.fuera::after,.fuera *,.fuera *::before,.fuera *::after{animation-play-state:paused !important}
 .latido{animation:latido 1.6s ease-in-out infinite}
 @keyframes latido{0%,70%,100%{transform:rotate(-4deg) scale(1)}14%{transform:rotate(-4deg) scale(1.06)}28%{transform:rotate(-4deg) scale(1)}42%{transform:rotate(-4deg) scale(1.045)}}
 @media (prefers-reduced-motion:reduce){.latido{animation:none}}
@@ -139,7 +151,7 @@ section h2 + p{margin-top:12px !important;margin-bottom:22px !important;font-siz
 .chips span{padding:7px 13px;border-radius:6px;background:rgba(63,208,224,.14);border:1px solid rgba(63,208,224,.45);font-size:19px;font-weight:600}
 /* Propuesta a pantalla completa: todos los tamaños siguen el alto del teléfono */
 html{scroll-snap-type:y proximity}
-#precios{box-sizing:border-box;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;scroll-snap-align:start;scroll-snap-stop:always;padding-top:calc(10px + 2.2dvh) !important;padding-bottom:2.4dvh !important}
+#precios{box-sizing:border-box;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;scroll-snap-align:start;padding-top:calc(10px + 2.2dvh) !important;padding-bottom:2.4dvh !important}
 #precios > div{width:100%;flex:1;display:flex;flex-direction:column}
 #precios h2{font-size:min(5.8dvh,11vw) !important}
 #precios > div > div{flex:1 !important;flex-direction:column !important;flex-wrap:nowrap !important;align-items:stretch !important;justify-content:space-between !important;gap:1.6dvh !important;margin-top:1.6dvh !important}
@@ -222,7 +234,7 @@ header > div > a.btn{flex:none;white-space:nowrap;padding:0 13px !important;font
 </header>
 
 <section id="top" style="position: relative; min-height: 900px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end">
-  <img class="foto" src="img/portada-4k.jpeg" alt="" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%">
+  <img class="foto" fetchpriority="high" decoding="async" src="img/portada-4k.jpeg" alt="" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%">
   <div style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: linear-gradient(90deg, rgba(4,24,43,.86) 0%, rgba(4,24,43,.74) 48%, rgba(4,24,43,.4) 64%, rgba(4,24,43,.1) 100%),linear-gradient(180deg, rgba(4,24,43,.35), rgba(4,24,43,0) 30%, rgba(4,24,43,.2) 60%, rgba(4,24,43,.92))"></div>
   <div class="solo-ancho rollo" aria-hidden="true" style="position: absolute; z-index: 1; top: 90px; bottom: 210px; right: max(20px, calc(50% - 600px)); width: 270px; overflow: hidden">
     <div class="cinta" style="display: flex; flex-direction: column">
@@ -257,7 +269,7 @@ header > div > a.btn{flex:none;white-space:nowrap;padding:0 13px !important;font
 
 <section id="manifiesto" style="background: #EEE8DC; color: #0B2236; padding: 100px 20px 120px">
   <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 28px; text-align: center">
-    <p class="stack" aria-hidden="true" style="margin: 0; font-family: 'Bebas Neue', Impact, sans-serif; font-size: clamp(120px, 40vw, 520px); line-height: .85; text-transform: uppercase; white-space: nowrap">Carril</p>
+    <span class="agua" aria-hidden="true"><p class="stack" aria-hidden="true" style="margin: 0; font-family: 'Bebas Neue', Impact, sans-serif; font-size: clamp(120px, 40vw, 520px); line-height: .85; text-transform: uppercase; white-space: nowrap">Carril</p><span class="agua-cap"><span class="agua-tex"></span></span><span class="agua-velo"></span></span>
     <h2 style="margin: 0; max-width: 24ch; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: clamp(42px, 6vw, 88px); line-height: .95; text-transform: uppercase; text-wrap: balance">SE ACABÓ PAGAR HORAS EXTRAS PARA PASAR TIEMPOS</h2>
     <p style="margin: 0; max-width: 60ch; font-size: 20px; color: #3F5468">Los tiempos se anotan al borde de la piscina, no al día siguiente. Carril guarda cada dato del Club Náutico en el momento y lo ordena para el profe, el nadador y su familia.</p>
     <div style="align-self: stretch; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 36px; text-align: left">
@@ -291,7 +303,7 @@ header > div > a.btn{flex:none;white-space:nowrap;padding:0 13px !important;font
 
   <div class="pista" onMouseEnter="{{ entra }}" onMouseLeave="{{ sale }}" onPointerDown="{{ toca }}" onPointerUp="{{ suelta }}" aria-label="Galería de herramientas" style="position: relative; height: 560px; overflow: hidden; perspective: 1600px; touch-action: pan-y; user-select: none; margin-top: 24px">
 
-    <article class="tarjeta" style="position: absolute; left: 50%; top: 52px; width: min(340px, 76vw); box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; padding: 14px 14px 18px; border-radius: 22px; background: #0A2C48; box-shadow: 0 40px 70px -35px rgba(0,0,0,.85); transform: {{ t0 }}; z-index: {{ z0 }}; filter: {{ f0 }}">
+    <article class="tarjeta" style="transform: {{ t0 }}; z-index: {{ z0 }}; opacity: {{ o0 }}; --v: {{ v0 }}"><span class="vela"></span>
       <div role="img" aria-label="Ejemplo de asistencias: gráfico semanal y lista del día con presentes, atrasos y faltas" style="height: 380px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; padding: 20px; border-radius: 16px; background: #0A2C48; font-size: 15px; font-variant-numeric: tabular-nums">
         <div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #B9D3D9"><span>Asistencia · semana</span><span>Juvenil A</span></div>
         <svg width="100%" height="130" viewBox="0 0 300 130" preserveAspectRatio="none" aria-hidden="true"><g fill="#3FD0E0"><rect x="14" y="26" width="34" height="84" rx="4"></rect><rect x="74" y="40" width="34" height="70" rx="4"></rect><rect x="134" y="14" width="34" height="96" rx="4"></rect><rect x="194" y="50" width="34" height="60" rx="4"></rect><rect x="254" y="20" width="34" height="90" rx="4"></rect></g><path d="M0 111H300" stroke="#B9D3D9" stroke-opacity=".4"></path></svg>
@@ -303,7 +315,7 @@ header > div > a.btn{flex:none;white-space:nowrap;padding:0 13px !important;font
       <h3 style="margin: 0; padding: 0 6px; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: 30px; line-height: 1; text-transform: uppercase">Asistencias</h3>
     </article>
 
-    <article class="tarjeta" style="position: absolute; left: 50%; top: 52px; width: min(340px, 76vw); box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; padding: 14px 14px 18px; border-radius: 22px; background: #0A2C48; box-shadow: 0 40px 70px -35px rgba(0,0,0,.85); transform: {{ t1 }}; z-index: {{ z1 }}; filter: {{ f1 }}">
+    <article class="tarjeta" style="transform: {{ t1 }}; z-index: {{ z1 }}; opacity: {{ o1 }}; --v: {{ v1 }}"><span class="vela"></span>
       <div role="img" aria-label="Ejemplo de entrenamientos: tiempos de una serie de 100 metros comparados con el ritmo objetivo" style="height: 380px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; padding: 20px; border-radius: 16px; background: #0A2C48; font-size: 15px; font-variant-numeric: tabular-nums">
         <div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #B9D3D9"><span>Serie 8 × 100 libre</span><span>Carril 3</span></div>
         <div style="font-size: 13px; color: #B9D3D9">Ritmo objetivo <b style="color: #E9F7F8">1:15.0</b></div>
@@ -314,7 +326,7 @@ header > div > a.btn{flex:none;white-space:nowrap;padding:0 13px !important;font
       <h3 style="margin: 0; padding: 0 6px; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: 30px; line-height: 1; text-transform: uppercase">Entrenamientos</h3>
     </article>
 
-    <article class="tarjeta" style="position: absolute; left: 50%; top: 52px; width: min(340px, 76vw); box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; padding: 14px 14px 18px; border-radius: 22px; background: #0A2C48; box-shadow: 0 40px 70px -35px rgba(0,0,0,.85); transform: {{ t2 }}; z-index: {{ z2 }}; filter: {{ f2 }}">
+    <article class="tarjeta" style="transform: {{ t2 }}; z-index: {{ z2 }}; opacity: {{ o2 }}; --v: {{ v2 }}"><span class="vela"></span>
       <div role="img" aria-label="Ejemplo de test de agua: 400 metros libre en 5 minutos 12 segundos 4 décimas, con cuatro parciales" style="height: 380px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; padding: 20px; border-radius: 16px; background: #0A2C48; font-size: 15px; font-variant-numeric: tabular-nums">
         <div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #B9D3D9"><span>Test · 400 libre</span><span>Carril 4</span></div>
         <div style="font-weight: 600">Ana Pérez</div>
@@ -328,7 +340,7 @@ header > div > a.btn{flex:none;white-space:nowrap;padding:0 13px !important;font
       <h3 style="margin: 0; padding: 0 6px; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: 30px; line-height: 1; text-transform: uppercase">Tests de agua</h3>
     </article>
 
-    <article class="tarjeta" style="position: absolute; left: 50%; top: 52px; width: min(340px, 76vw); box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; padding: 14px 14px 18px; border-radius: 22px; background: #0A2C48; box-shadow: 0 40px 70px -35px rgba(0,0,0,.85); transform: {{ t3 }}; z-index: {{ z3 }}; filter: {{ f3 }}">
+    <article class="tarjeta" style="transform: {{ t3 }}; z-index: {{ z3 }}; opacity: {{ o3 }}; --v: {{ v3 }}"><span class="vela"></span>
       <div role="img" aria-label="Ejemplo del portal del nadador: progresión de 100 metros libre de 1 minuto 12 a 1 minuto 5" style="height: 380px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; padding: 20px; border-radius: 16px; background: #0A2C48; font-size: 15px; font-variant-numeric: tabular-nums">
         <div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #B9D3D9"><span>Mi progreso</span><span>100 libre</span></div>
         <div style="font-family: 'Bebas Neue', Impact, sans-serif; font-size: 62px; line-height: 1; color: #fff">1:05.3</div>
@@ -339,7 +351,7 @@ header > div > a.btn{flex:none;white-space:nowrap;padding:0 13px !important;font
       <h3 style="margin: 0; padding: 0 6px; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: 30px; line-height: 1; text-transform: uppercase">Portal del nadador</h3>
     </article>
 
-    <article class="tarjeta" style="position: absolute; left: 50%; top: 52px; width: min(340px, 76vw); box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; padding: 14px 14px 18px; border-radius: 22px; background: #0A2C48; box-shadow: 0 40px 70px -35px rgba(0,0,0,.85); transform: {{ t4 }}; z-index: {{ z4 }}; filter: {{ f4 }}">
+    <article class="tarjeta" style="transform: {{ t4 }}; z-index: {{ z4 }}; opacity: {{ o4 }}; --v: {{ v4 }}"><span class="vela"></span>
       <div role="img" aria-label="Ejemplo de récords del club: las cinco mejores marcas en 50 metros libre" style="height: 380px; box-sizing: border-box; display: flex; flex-direction: column; gap: 13px; padding: 20px; border-radius: 16px; background: #0A2C48; font-size: 15px; font-variant-numeric: tabular-nums">
         <div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #B9D3D9"><span>Top 5 · 50 libre</span><span>Piscina 25 m</span></div>
         <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; border-radius: 10px; background: #E9F7F8; color: #04182B"><span><b>1</b>&nbsp;&nbsp;Nadadora A</span><b style="font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: 32px; line-height: 1">26.84</b></div>
@@ -489,7 +501,8 @@ function prepara(raiz, v) {
     if (el.tagName === 'SC-IF') {
       const k = el.getAttribute('value').replace(/[{} ]/g, '');
       el.removeAttribute('value');
-      enlaces.push((val) => { el.style.display = val[k] ? 'contents' : 'none'; });
+      let ultimo = null;
+      enlaces.push((val) => { const nuevo = val[k] ? 'contents' : 'none'; if (nuevo !== ultimo) { ultimo = nuevo; el.style.display = nuevo; } });
       return;
     }
     for (const a of [...el.attributes]) {
@@ -499,12 +512,16 @@ function prepara(raiz, v) {
         const k = molde.replace(/[{} ]/g, '');
         el.removeAttribute(a.name);
         el.addEventListener(a.name.slice(2), (e) => app.renderVals()[k](e));
-      } else enlaces.push((val) => el.setAttribute(a.name, llena(molde, val)));
+      } else {
+        let ultimo = null;  // solo se escribe el atributo si su valor cambió
+        enlaces.push((val) => { const nuevo = llena(molde, val); if (nuevo !== ultimo) { ultimo = nuevo; el.setAttribute(a.name, nuevo); } });
+      }
     }
     for (const n of el.childNodes) {
       if (n.nodeType === 3 && n.nodeValue.includes('{{')) {
         const molde = n.nodeValue;
-        enlaces.push((val) => { n.nodeValue = llena(molde, val); });
+        let ultimo = null;
+        enlaces.push((val) => { const nuevo = llena(molde, val); if (nuevo !== ultimo) { ultimo = nuevo; n.nodeValue = nuevo; } });
       }
     }
   });
@@ -514,28 +531,77 @@ function prepara(raiz, v) {
 class Component extends DCLogic {
   state = { i: 0, p: 0, andando: true };
   componentDidMount() {
+    try {
+      if (typeof IntersectionObserver !== 'undefined') {
+        this.vigia = new IntersectionObserver((lista) => {
+          for (const e of lista) e.target.classList.toggle('fuera', !e.isIntersecting);
+        }, { rootMargin: '0px' });
+        document.querySelectorAll('section, .agua-tex, .cinta, .latido, .casilla, .tacha, .total').forEach((n) => this.vigia.observe(n));
+      }
+    } catch (err) {}
     this.quieto = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (this.quieto) this.setState({ andando: false });
     this.reloj = setInterval(() => {
       if (this.state.andando && !this.encima) this.mover(1);
     }, 4500);
   }
-  componentWillUnmount() { clearInterval(this.reloj); cancelAnimationFrame(this.cuadro); }
+  componentWillUnmount() { if (this.vigia) this.vigia.disconnect(); clearInterval(this.reloj); cancelAnimationFrame(this.cuadro); }
   // p es la posición continua del carrusel: todas las cartas recorren la misma curva cuadro a cuadro.
+  // Durante el giro se escribe directo en las tarjetas (una sola escritura de style por tarjeta y cuadro,
+  // solo transform/opacity/z-index/--v) y no se pasa por setState; al terminar se sincroniza el estado.
+  pos() { return this.pp !== undefined ? this.pp : this.state.p; }
+  // Posición de cada carta para una posición continua p. d va de -2.5 a 2.5; las cartas se alejan, giran, suben y se oscurecen
+  // hacia los extremos. Cuando una carta sale por un borde se desvanece y entra por el otro, sin cruzar por el centro.
+  arcoDe(p) {
+    const r = [];
+    for (let k = 0; k < 5; k++) {
+      const d = ((((k - p + 2.5) % 5) + 5) % 5) - 2.5;
+      const a = Math.abs(d);
+      const x = Math.sign(d) * (1.125 * a - 0.125 * a * a);
+      const y = 18 - 10 * a - 8 * a * a;
+      const escala = 1.06 - 0.23 * a + 0.01 * a * a;
+      const brillo = 1 - 0.325 * a + 0.025 * a * a;
+      const opaco = a <= 2 ? 1 : Math.max(0, (2.5 - a) / 0.5);
+      r.push({
+        t: 'translateX(-50%) translateX(calc(var(--paso) * ' + x.toFixed(4) + ')) translateY(' + y.toFixed(2) + 'px) rotateY(' + (d * 12).toFixed(2) + 'deg) scale(calc(' + escala.toFixed(4) + ' * var(--esc,1)))',
+        z: 100 - Math.round(a * 20),
+        o: opaco.toFixed(3),
+        v: Math.max(0, 1 - brillo).toFixed(3)
+      });
+    }
+    return r;
+  }
+  escribe(p) {
+    const el = this.cartas;
+    if (!el || el.length !== 5) return false;
+    const r = this.arcoDe(p);
+    for (let k = 0; k < 5; k++) {
+      el[k].style.cssText = 'transform:' + r[k].t + ';z-index:' + r[k].z + ';opacity:' + r[k].o + ';--v:' + r[k].v;
+    }
+    return true;
+  }
   mover(paso) {
     const destino = (this.destino || 0) + paso;
     this.destino = destino;
     const i = ((destino % 5) + 5) % 5;
     cancelAnimationFrame(this.cuadro);
-    if (this.quieto) { this.setState({ i, p: destino }); return; }
-    const desde = this.state.p;
+    if (this.quieto) { this.pp = destino; this.setState({ i, p: destino }); return; }
+    const desde = this.pos();
+    this.cartas = Array.from(document.querySelectorAll('.tarjeta'));
+    this.setState({ i });
     let inicio = null;
     const dibuja = (ahora) => {
       if (inicio === null) inicio = ahora;
       const t = Math.min(1, (ahora - inicio) / 1100);
       const suave = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-      this.setState({ i, p: desde + (destino - desde) * suave });
-      if (t < 1) this.cuadro = requestAnimationFrame(dibuja);
+      const p = desde + (destino - desde) * suave;
+      this.pp = p;
+      if (t < 1) {
+        if (!this.escribe(p)) this.setState({ p });
+        this.cuadro = requestAnimationFrame(dibuja);
+      } else {
+        this.setState({ p: destino });
+      }
     };
     this.cuadro = requestAnimationFrame(dibuja);
   }
@@ -555,20 +621,13 @@ class Component extends DCLogic {
       };
     }
     const andando = this.state.andando;
-    // Arco: d va de -2.5 a 2.5; las cartas se alejan, giran, suben y se oscurecen hacia los extremos.
-    // Cuando una carta sale por un borde se desvanece y entra por el otro, sin cruzar por el centro.
     const arco = {};
+    const r = this.arcoDe(this.pos());
     for (let k = 0; k < 5; k++) {
-      const d = ((((k - this.state.p + 2.5) % 5) + 5) % 5) - 2.5;
-      const a = Math.abs(d);
-      const x = Math.sign(d) * (1.125 * a - 0.125 * a * a);
-      const y = 18 - 10 * a - 8 * a * a;
-      const escala = 1.06 - 0.23 * a + 0.01 * a * a;
-      const brillo = 1 - 0.325 * a + 0.025 * a * a;
-      const opaco = a <= 2 ? 1 : Math.max(0, (2.5 - a) / 0.5);
-      arco['t' + k] = 'translateX(-50%) translateX(calc(var(--paso) * ' + x.toFixed(4) + ')) translateY(' + y.toFixed(2) + 'px) rotateY(' + (d * 12).toFixed(2) + 'deg) scale(calc(' + escala.toFixed(4) + ' * var(--esc,1)))';
-      arco['z' + k] = 100 - Math.round(a * 20);
-      arco['f' + k] = 'brightness(' + brillo.toFixed(3) + ') opacity(' + opaco.toFixed(3) + ')';
+      arco['t' + k] = r[k].t;
+      arco['z' + k] = r[k].z;
+      arco['o' + k] = r[k].o;
+      arco['v' + k] = r[k].v;
       arco['es' + k] = this.state.i === k;
     }
     // Tarjetas de la portada (datos de ejemplo). Se repiten dos veces para que el scroll no tenga corte.
