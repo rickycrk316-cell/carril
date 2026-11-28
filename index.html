@@ -30,7 +30,14 @@ button:focus-visible{outline:3px solid #3FD0E0;outline-offset:3px}
 .solo-cel{display:none}
 /* ===== Celular: secciones compactas, cada bloque clave en una sola pantalla ===== */
 @media (max-width:600px){
-#top{min-height:620px !important}
+/* Portada a pantalla completa: los tamaños siguen el alto y el ancho del teléfono */
+#top{box-sizing:border-box;min-height:100vh !important;min-height:100dvh !important;scroll-snap-align:start}
+#top > div:last-child{padding:84px 20px calc(10px + 2.6dvh) !important;gap:2.6dvh !important}
+#top h1{font-size:min(20.6vw,12.4dvh) !important}
+#top > div:last-child > div{gap:2.2dvh !important;padding-top:2.4dvh !important}
+#top > div:last-child > div > p{font-size:min(2.7dvh,5.1vw) !important;line-height:1.35}
+#top > div:last-child > div > div{width:100%;flex-direction:column;gap:1.4dvh !important}
+#top > div:last-child > div > div > a{justify-content:center;min-height:max(44px,6.6dvh) !important;font-size:17px !important}
 section:not(#top):not(#contratar){position:relative;padding-top:46px !important;padding-bottom:34px !important}
 /* carrilera entre secciones */
 section:not(#top):not(#contratar)::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:repeating-linear-gradient(90deg,transparent 0 11px,rgba(4,24,43,.85) 11px 14px),repeating-linear-gradient(90deg,#FF5A36 0 56px,#F4F7F8 56px 112px,#2C7BE5 112px 168px,#F4F7F8 168px 224px)}
