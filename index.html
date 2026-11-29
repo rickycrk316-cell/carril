@@ -60,13 +60,13 @@ button:focus-visible{outline:3px solid #3FD0E0;outline-offset:3px}
 /* ===== Celular: secciones compactas, cada bloque clave en una sola pantalla ===== */
 @media (max-width:600px){
 /* Portada a pantalla completa: los tamaños siguen el alto y el ancho del teléfono */
-#top{box-sizing:border-box;min-height:100vh !important;min-height:100dvh !important;scroll-snap-align:start}
-#top > div:last-child{padding:84px 20px calc(10px + 2.6dvh) !important;gap:2.6dvh !important}
-#top h1{font-size:min(20.6vw,12.4dvh) !important}
-#top > div:last-child > div{gap:2.2dvh !important;padding-top:2.4dvh !important}
-#top > div:last-child > div > p{font-size:min(2.7dvh,5.1vw) !important;line-height:1.35}
-#top > div:last-child > div > div{width:100%;flex-direction:column;gap:1.4dvh !important}
-#top > div:last-child > div > div > a{justify-content:center;min-height:max(44px,6.6dvh) !important;font-size:17px !important}
+#top{box-sizing:border-box;min-height:100vh !important;min-height:100svh !important;scroll-snap-align:start}
+#top > div:last-child{padding:84px 20px calc(10px + 2.6svh) !important;gap:2.6svh !important}
+#top h1{font-size:min(20.6vw,12.4svh) !important}
+#top > div:last-child > div{gap:2.2svh !important;padding-top:2.4svh !important}
+#top > div:last-child > div > p{font-size:min(2.7svh,5.1vw) !important;line-height:1.35}
+#top > div:last-child > div > div{width:100%;flex-direction:column;gap:1.4svh !important}
+#top > div:last-child > div > div > a{justify-content:center;min-height:max(44px,6.6svh) !important;font-size:17px !important}
 section:not(#top):not(#contratar){position:relative;padding-top:46px !important;padding-bottom:34px !important}
 /* carrilera entre secciones */
 section:not(#top):not(#contratar)::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:repeating-linear-gradient(90deg,transparent 0 11px,rgba(4,24,43,.85) 11px 14px),repeating-linear-gradient(90deg,#FF5A36 0 56px,#F4F7F8 56px 112px,#2C7BE5 112px 168px,#F4F7F8 168px 224px)}
@@ -151,54 +151,54 @@ section h2 + p{margin-top:12px !important;margin-bottom:22px !important;font-siz
 .chips span{padding:7px 13px;border-radius:6px;background:rgba(63,208,224,.14);border:1px solid rgba(63,208,224,.45);font-size:19px;font-weight:600}
 /* Propuesta a pantalla completa: todos los tamaños siguen el alto del teléfono */
 html{scroll-snap-type:y proximity}
-#precios{box-sizing:border-box;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;scroll-snap-align:start;padding-top:calc(10px + 2.2dvh) !important;padding-bottom:2.4dvh !important}
+#precios{box-sizing:border-box;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;scroll-snap-align:start;padding-top:calc(10px + 2.2svh) !important;padding-bottom:2.4svh !important}
 #precios > div{width:100%;flex:1;display:flex;flex-direction:column}
-#precios h2{font-size:min(5.8dvh,11vw) !important}
-#precios > div > div{flex:1 !important;flex-direction:column !important;flex-wrap:nowrap !important;align-items:stretch !important;justify-content:space-between !important;gap:1.6dvh !important;margin-top:1.6dvh !important}
+#precios h2{font-size:min(5.8svh,11vw) !important}
+#precios > div > div{flex:1 !important;flex-direction:column !important;flex-wrap:nowrap !important;align-items:stretch !important;justify-content:space-between !important;gap:1.6svh !important;margin-top:1.6svh !important}
 #precios > div > div > div{flex:0 0 auto !important}
-#precios > div > div > div:first-child > div{padding-top:.75dvh !important;padding-bottom:.75dvh !important;font-size:min(2.5dvh,4.2vw) !important;line-height:1.3}
-#precios > div > div > div:first-child > div:first-child{font-size:min(1.7dvh,3vw) !important}
-#precios > div > div > div:first-child > div:nth-last-child(2) .total{font-size:min(6.8dvh,13vw) !important}
-#precios > div > div > div:first-child > p{margin-top:.8dvh !important;font-size:min(1.7dvh,3vw) !important;line-height:1.3}
+#precios > div > div > div:first-child > div{padding-top:.75svh !important;padding-bottom:.75svh !important;font-size:min(2.5svh,4.2vw) !important;line-height:1.3}
+#precios > div > div > div:first-child > div:first-child{font-size:min(1.7svh,3vw) !important}
+#precios > div > div > div:first-child > div:nth-last-child(2) .total{font-size:min(6.8svh,13vw) !important}
+#precios > div > div > div:first-child > p{margin-top:.8svh !important;font-size:min(1.7svh,3vw) !important;line-height:1.3}
 #precios > div > div > div:last-child{flex:1 0 auto !important;justify-content:center}
-#precios .latido{max-width:min(46dvh,84vw) !important;padding:1.6dvh 12px !important;border-radius:18px !important}
-#precios .latido s{font-size:min(2.8dvh,5.4vw) !important;line-height:1.3}
+#precios .latido{max-width:min(46svh,84vw) !important;padding:1.6svh 12px !important;border-radius:18px !important}
+#precios .latido s{font-size:min(2.8svh,5.4vw) !important;line-height:1.3}
 #precios .latido div{margin-top:0 !important}
-#precios .latido div:nth-of-type(1){font-size:min(13dvh,28vw) !important;line-height:.9}
-#precios .latido div:nth-of-type(2){font-size:min(2.9dvh,5.8vw) !important;line-height:1.2}
-#precios .latido div:nth-of-type(3){font-size:min(2.1dvh,4vw) !important;line-height:1.4}
-#precios .tacha{font-size:min(3.8dvh,7.4vw) !important}
-@media (max-height:600px){#precios .tacha{font-size:3dvh !important}#precios > div > div > div:first-child > div{padding-top:.25dvh !important;padding-bottom:.25dvh !important}}
+#precios .latido div:nth-of-type(1){font-size:min(13svh,28vw) !important;line-height:.9}
+#precios .latido div:nth-of-type(2){font-size:min(2.9svh,5.8vw) !important;line-height:1.2}
+#precios .latido div:nth-of-type(3){font-size:min(2.1svh,4vw) !important;line-height:1.4}
+#precios .tacha{font-size:min(3.8svh,7.4vw) !important}
+@media (max-height:600px){#precios .tacha{font-size:3svh !important}#precios > div > div > div:first-child > div{padding-top:.25svh !important;padding-bottom:.25svh !important}}
 #precios .tacha::after{height:3px;left:-4px;right:-4px}
-#precios > div > div > div:first-child > div{padding-top:.45dvh !important;padding-bottom:.45dvh !important;align-items:center}
+#precios > div > div > div:first-child > div{padding-top:.45svh !important;padding-bottom:.45svh !important;align-items:center}
 #precios .item{gap:9px}
-#precios .casilla{width:min(2.7dvh,5.4vw);height:min(2.7dvh,5.4vw);border-radius:5px}
+#precios .casilla{width:min(2.7svh,5.4vw);height:min(2.7svh,5.4vw);border-radius:5px}
 #precios .casilla::after{border-radius:5px}
 #precios .casilla svg{left:-8%;top:-18%;width:120%;height:120%}
 /* Cambio de horario y valor: una pantalla cada uno */
-section#cambio:not(#top),section#valor:not(#top){box-sizing:border-box;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;scroll-snap-align:start;padding-top:calc(14px + 2dvh) !important;padding-bottom:2.4dvh !important}
-#cambio > div,#valor > div{width:100%;gap:2.4dvh !important}
-#cambio h2{font-size:min(8.6dvh,13.2vw) !important;text-wrap:balance}
-#cambio h2 + p{margin:1.4dvh 0 0 !important;font-size:min(2.5dvh,4.6vw) !important;line-height:1.35}
+section#cambio:not(#top),section#valor:not(#top){box-sizing:border-box;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;scroll-snap-align:start;padding-top:calc(14px + 2svh) !important;padding-bottom:2.4svh !important}
+#cambio > div,#valor > div{width:100%;gap:2.4svh !important}
+#cambio h2{font-size:min(8.6svh,13.2vw) !important;text-wrap:balance}
+#cambio h2 + p{margin:1.4svh 0 0 !important;font-size:min(2.5svh,4.6vw) !important;line-height:1.35}
 #cambio .semana{gap:5px !important}
-#cambio .dia{padding:1.4dvh 0 !important;border-radius:7px !important}
-#cambio .dia b{font-size:min(4dvh,8vw) !important}
-#cambio .dia span{font-size:min(1.5dvh,2.6vw) !important;letter-spacing:0 !important}
-#cambio .cifra{flex-wrap:nowrap !important;align-items:center !important;padding:1dvh 0 !important}
-#cambio .cifra span{font-size:min(2.3dvh,4.2vw) !important;line-height:1.25}
-#cambio .cifra b{font-size:min(7.4dvh,15vw) !important;white-space:nowrap}
-#cambio .cifra:last-child b{font-size:min(11dvh,22vw) !important}
-#cambio > div > p{font-size:min(2.2dvh,4.2vw) !important}
-#valor h2{font-size:min(5.6dvh,11vw) !important}
-#valor .factores{min-height:48dvh;grid-template-columns:repeat(2,minmax(0,1fr)) !important;grid-auto-rows:1fr;gap:8px !important}
-#valor .factor{justify-content:center;gap:1dvh !important;padding:1.8dvh 12px !important}
-#valor .factor > span:first-child{font-size:min(1.5dvh,2.8vw) !important;letter-spacing:.04em !important;line-height:1.25}
-#valor .factor b{font-size:min(4.6dvh,8.8vw) !important}
+#cambio .dia{padding:1.4svh 0 !important;border-radius:7px !important}
+#cambio .dia b{font-size:min(4svh,8vw) !important}
+#cambio .dia span{font-size:min(1.5svh,2.6vw) !important;letter-spacing:0 !important}
+#cambio .cifra{flex-wrap:nowrap !important;align-items:center !important;padding:1svh 0 !important}
+#cambio .cifra span{font-size:min(2.3svh,4.2vw) !important;line-height:1.25}
+#cambio .cifra b{font-size:min(7.4svh,15vw) !important;white-space:nowrap}
+#cambio .cifra:last-child b{font-size:min(11svh,22vw) !important}
+#cambio > div > p{font-size:min(2.2svh,4.2vw) !important}
+#valor h2{font-size:min(5.6svh,11vw) !important}
+#valor .factores{min-height:48svh;grid-template-columns:repeat(2,minmax(0,1fr)) !important;grid-auto-rows:1fr;gap:8px !important}
+#valor .factor{justify-content:center;gap:1svh !important;padding:1.8svh 12px !important}
+#valor .factor > span:first-child{font-size:min(1.5svh,2.8vw) !important;letter-spacing:.04em !important;line-height:1.25}
+#valor .factor b{font-size:min(4.6svh,8.8vw) !important}
 #valor .factor p{display:none}
-#valor .factor .solo-cel{font-size:min(2.5dvh,4.4vw);line-height:1.25;font-weight:600}
-#valor .garantia{padding:2.2dvh 14px !important}
-#valor .garantia b{font-size:min(6dvh,11.5vw) !important}
-#valor .garantia span{margin-top:.6dvh !important;font-size:min(2.3dvh,4.3vw) !important;line-height:1.3}
+#valor .factor .solo-cel{font-size:min(2.5svh,4.4vw);line-height:1.25;font-weight:600}
+#valor .garantia{padding:2.2svh 14px !important}
+#valor .garantia b{font-size:min(6svh,11.5vw) !important}
+#valor .garantia span{margin-top:.6svh !important;font-size:min(2.3svh,4.3vw) !important;line-height:1.3}
 /* Barra superior en una sola línea */
 header > div{padding:10px 14px !important;gap:8px !important}
 header > div > a:first-child{font-size:25px !important;gap:7px !important;white-space:nowrap;min-height:44px}
