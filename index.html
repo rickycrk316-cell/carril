@@ -150,7 +150,7 @@ section h2 + p{margin-top:12px !important;margin-bottom:22px !important;font-siz
 .chips{display:flex !important;flex-wrap:wrap;gap:8px;margin-top:14px}
 .chips span{padding:7px 13px;border-radius:6px;background:rgba(63,208,224,.14);border:1px solid rgba(63,208,224,.45);font-size:19px;font-weight:600}
 /* Propuesta a pantalla completa: todos los tamaños siguen el alto del teléfono */
-html{scroll-snap-type:y proximity}
+/* sin imán de secciones: el scroll queda donde el usuario lo deja */
 #precios{box-sizing:border-box;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;scroll-snap-align:start;padding-top:calc(10px + 2.2svh) !important;padding-bottom:2.4svh !important}
 #precios > div{width:100%;flex:1;display:flex;flex-direction:column}
 #precios h2{font-size:min(5.8svh,11vw) !important}
