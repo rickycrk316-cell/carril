@@ -12,7 +12,54 @@
 <style>
 body{margin:0;background:#04182B}
 a{color:#E9F7F8}a:hover{color:#7FE6EF}
-.btn{transition:transform .15s,filter .2s}.btn:hover{transform:translateY(-1px);filter:brightness(1.12)}
+.btn,header nav a{transition:transform .15s ease-out,opacity .15s ease-out;-webkit-tap-highlight-color:transparent}
+.btn:active,header nav a:active{transform:scale(.97);transition-duration:.1s}
+@media (hover:hover){.btn:hover{transform:translateY(-1px);opacity:.92}.btn:active{transform:scale(.97)}header nav a:hover{opacity:.8}}
+header nav a{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box}
+/* Entrada una sola vez: el estado oculto solo existe si JS puso .js-motion en <html> */
+.js-motion .entra,.js-motion .entra-p{opacity:0;transform:translateY(14px)}
+.js-motion .visto .entra,.js-motion .entra-p.vista-p,.js-motion .vista-p .entra-p{opacity:1;transform:none;transition:opacity .36s cubic-bezier(.16,1,.3,1),transform .36s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i,0) * 45ms)}
+.js-motion .vista-p .entra-p.chip{transition-delay:calc(var(--i,0) * 30ms)}
+.js-motion .sello{opacity:0;transform:scale(1.15)}
+.js-motion .sello.vista-p{opacity:1;transform:none;transition:opacity .2s ease-out .15s,transform .26s cubic-bezier(.34,1.56,.64,1) .15s}
+.cuenta{display:inline-block;min-width:1ch;font-variant-numeric:tabular-nums}
+.candado{display:inline-block;width:.62em;height:.62em;margin-left:.22em;vertical-align:-.02em;overflow:visible}
+.js-motion .candado .arco{transform:translateY(-3px)}
+.js-motion .visto .candado .arco{transform:none;transition:transform .25s ease-out .25s}
+/* Preguntas: acordeón. Sin JS (o sin .js-motion) todo queda abierto. Altura con grid 0fr→1fr (transición, interrumpible); contenido opacity+translateY. */
+.faq-b{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:44px;box-sizing:border-box;margin:0;padding:22px 0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:default;-webkit-tap-highlight-color:transparent}
+.faq-b:focus-visible{outline:2px solid #0B2236;outline-offset:2px;border-radius:4px}
+.faq-ch{display:none;flex:none;width:22px;height:22px}
+.faq-p{display:grid;grid-template-rows:1fr}
+.faq-in{min-height:0;overflow:hidden}
+.faq-in p{padding-bottom:22px}
+.js-motion .faq-b{cursor:pointer}
+.js-motion .faq-ch{display:block;transition:transform .12s cubic-bezier(.7,0,.84,0)}
+.js-motion .faq-b[aria-expanded="true"] .faq-ch{transform:rotate(180deg);transition:transform .25s cubic-bezier(.16,1,.3,1)}
+.js-motion .faq-p{grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .12s cubic-bezier(.7,0,.84,0),visibility 0s linear .12s}
+.js-motion .faq-p .faq-in{opacity:0;transform:translateY(-4px);transition:opacity .12s cubic-bezier(.7,0,.84,0),transform .12s cubic-bezier(.7,0,.84,0)}
+.js-motion .faq-p.abre{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .25s cubic-bezier(.16,1,.3,1),visibility 0s}
+.js-motion .faq-p.abre .faq-in{opacity:1;transform:none;transition:opacity .25s cubic-bezier(.16,1,.3,1),transform .25s cubic-bezier(.16,1,.3,1)}
+/* Cierre: el check se dibuja una vez (pop del círculo y luego el trazo). Sin JS o reduced-motion: dibujado. */
+#cierre{background:#04182B;color:#E9F7F8;padding:110px 20px;min-height:520px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.cierre-check{display:block;width:84px;height:84px;margin:0 auto 28px;overflow:visible}
+.cierre-check circle{fill:rgba(63,208,224,.12);stroke:#3FD0E0;stroke-width:3}
+.cierre-check path{fill:none;stroke:#3FD0E0;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40}
+.js-motion .cierre-check{opacity:0;transform:scale(.6)}
+.js-motion .visto .cierre-check{opacity:1;transform:none;transition:opacity .12s ease-out,transform .26s cubic-bezier(.34,1.56,.64,1)}
+.js-motion .cierre-check path{stroke-dashoffset:40}
+.js-motion .visto .cierre-check path{stroke-dashoffset:0;transition:stroke-dashoffset .4s ease-out .26s}
+@media (prefers-reduced-motion:reduce){
+.js-motion .faq-p,.js-motion .faq-p .faq-in,.js-motion .faq-ch,.js-motion .faq-b[aria-expanded="true"] .faq-ch{transition:none !important}
+.js-motion .cierre-check,.js-motion .visto .cierre-check{opacity:1;transform:none;transition:none !important}
+.js-motion .cierre-check path,.js-motion .visto .cierre-check path{stroke-dashoffset:0;transition:none !important}
+}
+@media (prefers-reduced-motion:reduce){
+.js-motion .entra,.js-motion .entra-p,.js-motion .sello{transform:none !important;transition:opacity .15s linear !important;transition-delay:0s !important}
+.js-motion .visto .entra,.js-motion .entra-p.vista-p,.js-motion .vista-p .entra-p,.js-motion .sello.vista-p{transform:none !important;transition:opacity .15s linear !important;transition-delay:0s !important}
+.candado .arco,.js-motion .candado .arco,.js-motion .visto .candado .arco{transform:none !important;transition:none !important}
+.btn,header nav a{transition:opacity .15s !important}.btn:hover,.btn:active,header nav a:active{transform:none !important}
+}
 /* «Carril» con agua: texto negro sobre blanco, la textura encima con mix-blend-mode:screen (solo se ve dentro de las letras)
    y un velo del color del fondo con darken. La textura se mueve con transform (compositor), no con background-position. */
 .agua{position:relative;display:block;isolation:isolate;background:#fff}
@@ -34,27 +81,45 @@ a{color:#E9F7F8}a:hover{color:#7FE6EF}
 .vela{position:absolute;left:0;top:0;right:0;bottom:0;border-radius:inherit;background:#000;opacity:var(--v,0);pointer-events:none}
 /* Secciones fuera de pantalla: sus animaciones CSS quedan en pausa (lo marca un IntersectionObserver) */
 .fuera,.fuera::before,.fuera::after,.fuera *,.fuera *::before,.fuera *::after{animation-play-state:paused !important}
-.latido{animation:latido 1.6s ease-in-out infinite}
-@keyframes latido{0%,70%,100%{transform:rotate(-4deg) scale(1)}14%{transform:rotate(-4deg) scale(1.06)}28%{transform:rotate(-4deg) scale(1)}42%{transform:rotate(-4deg) scale(1.045)}}
-@media (prefers-reduced-motion:reduce){.latido{animation:none}}
+/* Cambio de horario: 7 días en cascada y Ma/Ju giran de «Profe» a «Nado». Sin JS o con reduced-motion se ve el final. */
+.gira{position:relative}
+.cara-p{display:none}
+@media (prefers-reduced-motion:no-preference){
+.js-motion .semana .dia{opacity:0;translate:0 14px}
+.js-motion .semana.vista-p .dia{opacity:1;translate:0 0;transition:opacity .3s cubic-bezier(.16,1,.3,1),translate .3s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i,0) * 40ms)}
+.js-motion .semana .gira{transform-style:preserve-3d;-webkit-backface-visibility:hidden;backface-visibility:hidden;transform:perspective(900px) rotateX(180deg)}
+.js-motion .semana .gira > b,.js-motion .semana .gira > span{-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.js-motion .semana .cara-p{display:flex;position:absolute;left:0;top:0;right:0;bottom:0;box-sizing:border-box;flex-direction:column;align-items:center;gap:4px;padding:inherit;border-radius:inherit;background:rgba(4,24,43,.6);color:#E9F7F8;transform:rotateX(180deg);-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.js-motion .semana.vista-p .gira{transform:perspective(900px) rotateX(0);transition:opacity .3s cubic-bezier(.16,1,.3,1),translate .3s cubic-bezier(.16,1,.3,1),transform .35s cubic-bezier(.45,0,.2,1) .75s;transition-delay:calc(var(--i,0) * 40ms),calc(var(--i,0) * 40ms),.75s}
+}
 button:focus-visible{outline:3px solid #3FD0E0;outline-offset:3px}
 @media (max-width:520px){.thin{-webkit-text-stroke-width:1.5px}}
 /* Valores tachados: números grandes y línea que se dibuja sobre cada uno, en cascada */
 .tacha{position:relative;display:inline-block;flex:none;text-decoration:none;font-family:'Bebas Neue',Impact,sans-serif;font-size:36px;line-height:1;letter-spacing:.03em;color:#E9F7F8;font-variant-numeric:tabular-nums}
 .total{position:relative;display:inline-block}
 .total::after{height:5px !important}
-.tacha::after,.total::after{content:"";position:absolute;left:-6px;right:-6px;top:46%;height:3px;border-radius:3px;background:#FFD451;box-shadow:0 0 10px rgba(255,212,81,.75);transform-origin:left center;animation:rayar 4.8s cubic-bezier(.7,0,.2,1) var(--d,0s) infinite both}
-@keyframes rayar{0%{transform:scaleX(0);opacity:1}14%{transform:scaleX(1) scaleY(2)}22%,90%{transform:scaleX(1) scaleY(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
-@media (prefers-reduced-motion:reduce){.tacha::after,.total::after{animation:none}}
+.tacha::after,.total::after{content:"";position:absolute;left:-6px;right:-6px;top:46%;height:3px;border-radius:3px;background:#FFD451;box-shadow:0 0 10px rgba(255,212,81,.75);transform-origin:left center}
+
 /* Lista construida: casilla con check que cae como un sello */
 .item{display:flex;align-items:center;gap:14px;min-width:0}
-.casilla{position:relative;flex:none;width:30px;height:30px;box-sizing:border-box;border-radius:7px;border:2px solid #3FD0E0;background:rgba(63,208,224,.12);animation:golpe 4.8s ease-out var(--d,0s) infinite both}
-.casilla svg{position:absolute;left:-3px;top:-6px;width:36px;height:36px;color:#3FD0E0;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6));animation:sello 4.8s cubic-bezier(.5,0,.75,0) var(--d,0s) infinite both}
-.casilla::after{content:"";position:absolute;inset:-2px;border-radius:7px;border:2px solid #3FD0E0;opacity:0;animation:onda 4.8s ease-out var(--d,0s) infinite both}
-@keyframes sello{0%{transform:scale(3.4) rotate(-24deg);opacity:0}8%{transform:scale(.78) rotate(0);opacity:1}12%{transform:scale(1.18)}16%,90%{transform:scale(1);opacity:1}100%{transform:scale(1);opacity:0}}
-@keyframes golpe{0%,7%{transform:translateY(0) scale(1)}9%{transform:translateY(3px) scale(1.12,.82)}13%{transform:translateY(-1px) scale(.95,1.06)}17%,100%{transform:translateY(0) scale(1)}}
-@keyframes onda{0%,7%{opacity:0;transform:scale(1)}9%{opacity:.9;transform:scale(1)}22%,100%{opacity:0;transform:scale(1.9)}}
-@media (prefers-reduced-motion:reduce){.casilla,.casilla svg,.casilla::after{animation:none}}
+.casilla{position:relative;flex:none;width:30px;height:30px;box-sizing:border-box;border-radius:7px;border:2px solid #3FD0E0;background:rgba(63,208,224,.12);}
+.casilla svg{position:absolute;left:-3px;top:-6px;width:36px;height:36px;color:#3FD0E0;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}
+.casilla::after{content:"";position:absolute;inset:-2px;border-radius:7px;border:2px solid #3FD0E0;opacity:0}
+/* Propuesta: la secuencia corre UNA vez cada vez que la sección entra (JS pone/quita .juega). Sin .juega o con reduced-motion: estado final visible. */
+@media (prefers-reduced-motion:no-preference){
+#precios.juega .casilla{animation:golpe .5s ease-out calc(var(--d,0s) * .5) both}
+#precios.juega .casilla svg{animation:sello .5s cubic-bezier(.5,0,.75,0) calc(var(--d,0s) * .5) both}
+#precios.juega .casilla::after{animation:onda .5s ease-out calc(var(--d,0s) * .5) both}
+#precios.juega .tacha::after{animation:rayar .4s cubic-bezier(.7,0,.2,1) calc(.8s + var(--d,0s) * .4) both}
+#precios.juega .total::after{animation:rayar .45s cubic-bezier(.7,0,.2,1) 1.35s both}
+#precios.juega .latido{animation:aterriza .6s cubic-bezier(.2,.8,.3,1) 1.75s both}
+#precios.juega:not(.corre) .casilla,#precios.juega:not(.corre) .casilla svg,#precios.juega:not(.corre) .casilla::after,#precios.juega:not(.corre) .tacha::after,#precios.juega:not(.corre) .total::after,#precios.juega:not(.corre) .latido{animation-play-state:paused}
+}
+@keyframes sello{0%{transform:scale(3.4) rotate(-24deg);opacity:0}40%{transform:scale(.78) rotate(0);opacity:1}62%{transform:scale(1.18)}85%,100%{transform:scale(1);opacity:1}}
+@keyframes golpe{0%,38%{transform:translateY(0) scale(1)}46%{transform:translateY(3px) scale(1.12,.82)}68%{transform:translateY(-1px) scale(.95,1.06)}90%,100%{transform:translateY(0) scale(1)}}
+@keyframes onda{0%,38%{opacity:0;transform:scale(1)}46%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.9)}}
+@keyframes rayar{0%{transform:scaleX(0)}60%{transform:scaleX(1) scaleY(2)}100%{transform:scaleX(1) scaleY(1)}}
+@keyframes aterriza{0%{opacity:0;transform:rotate(-4deg) scale(1.16)}55%{opacity:1;transform:rotate(-4deg) scale(.97)}80%{transform:rotate(-4deg) scale(1.02)}100%{opacity:1;transform:rotate(-4deg) scale(1)}}
 .solo-cel{display:none}
 @media (min-width:601px) and (max-width:860px){#valor .factores{grid-template-columns:1fr !important}}
 /* ===== Celular: secciones compactas, cada bloque clave en una sola pantalla ===== */
@@ -121,9 +186,12 @@ section h2 + p{margin-top:12px !important;margin-bottom:22px !important;font-siz
 #preguntas{padding-bottom:48px !important}
 #preguntas > div{gap:8px !important}
 #preguntas h2{flex-basis:auto !important}
-#preguntas > div > div > div{padding:14px 0 !important}
+#preguntas .faq-b{padding:14px 0 !important}
 #preguntas h3{font-size:17px !important}
 #preguntas p{font-size:15px !important}
+#preguntas .faq-in p{padding-bottom:14px}
+#cierre{min-height:64svh !important;padding:64px 20px !important}
+#cierre h2{font-size:clamp(46px,14vw,64px) !important}
 #contratar{padding-bottom:48px !important}
 /* Etiquetas iguales */
 #manifiesto > div > div{grid-auto-rows:1fr}
@@ -217,7 +285,7 @@ header > div > a.btn{flex:none;white-space:nowrap;padding:0 13px !important;font
 <header style="position: absolute; left: 0; right: 0; top: 0; z-index: 5">
   <div style="max-width: 1240px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px">
     <a href="#top" style="display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: 'Bebas Neue', Impact, sans-serif; font-size: 30px; letter-spacing: .04em">
-      <svg width="26" height="20" viewBox="0 0 26 20" fill="#E9F7F8" aria-hidden="true"><rect y="0" width="26" height="4"></rect><rect y="8" width="26" height="4"></rect><rect y="16" width="26" height="4"></rect></svg>
+      <svg width="26" height="20" viewBox="0 0 26 20" fill="#E9F7F8" aria-hidden="true"><rect x="0" y="0" width="2" height="20" rx="1"></rect><rect x="24" y="0" width="2" height="20" rx="1"></rect><circle cx="9" cy="2.2" r="1.7"></circle><circle cx="9" cy="6.7" r="1.7"></circle><circle cx="9" cy="11.2" r="1.7"></circle><circle cx="9" cy="15.7" r="1.7"></circle><circle cx="9" cy="17.8" r="1.7"></circle><circle cx="17" cy="2.2" r="1.7"></circle><circle cx="17" cy="6.7" r="1.7"></circle><circle cx="17" cy="11.2" r="1.7"></circle><circle cx="17" cy="15.7" r="1.7"></circle><circle cx="17" cy="17.8" r="1.7"></circle></svg>
       Carril<span style="font-family: Barlow, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding-left: 10px; border-left: 1px solid rgba(233,247,248,.5)">Club Náutico</span>
     </a>
     <nav class="solo-ancho" style="display: flex; gap: 12px; font-size: 15px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase">
@@ -251,13 +319,13 @@ header > div > a.btn{flex:none;white-space:nowrap;padding:0 13px !important;font
   </div>
   <div style="position: relative; width: 100%; max-width: 1240px; box-sizing: border-box; margin: 0 auto; padding: 120px 20px 64px; display: flex; flex-direction: column; gap: 28px">
     <h1 style="margin: 0; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: clamp(67px, 13.5vw, 200px); line-height: .86; text-transform: uppercase">
-      <span style="display: block">Cada carril.</span>
-      <span style="display: block; color: #3FD0E0">Cada tiempo.</span>
-      <span style="display: block">Un sistema.</span>
+      <span class="entra" style="display: block; --i:0">Cada carril.</span>
+      <span class="entra" style="display: block; color: #3FD0E0; --i:2">Cada tiempo.</span>
+      <span class="entra" style="display: block; --i:4">Un sistema.</span>
     </h1>
     <div style="display: flex; flex-wrap: wrap; gap: 24px 40px; align-items: flex-end; justify-content: space-between; border-top: 1px solid rgba(233,247,248,.14); padding-top: 24px">
-      <p style="margin: 0; max-width: 48ch; font-size: 18px; font-weight: 500; color: #FFFFFF">El sistema del Club Náutico: asistencias, analíticas de entrenamientos por carril, tests de agua y el portal de cada nadador, desde el celular.</p>
-      <div style="display: flex; flex-wrap: wrap; gap: 12px">
+      <p class="entra" style="--i:5; margin: 0; max-width: 48ch; font-size: 18px; font-weight: 500; color: #FFFFFF">El sistema del Club Náutico: asistencias, analíticas de entrenamientos por carril, tests de agua y el portal de cada nadador, desde el celular.</p>
+      <div class="entra" style="--i:6; display: flex; flex-wrap: wrap; gap: 12px">
         <a class="btn" href="#precios" style="display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 6px; background: #3FD0E0; color: #04182B; font-weight: 600; font-size: 16px; text-decoration: none">Ver propuesta<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
         <a class="btn" href="#herramientas" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 6px; border: 1.5px solid rgba(233,247,248,.5); color: #E9F7F8; font-weight: 600; font-size: 16px; text-decoration: none">Ver herramientas</a>
       </div>
@@ -271,10 +339,10 @@ header > div > a.btn{flex:none;white-space:nowrap;padding:0 13px !important;font
     <h2 style="margin: 0; max-width: 24ch; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: clamp(42px, 6vw, 88px); line-height: .95; text-transform: uppercase; text-wrap: balance">SE ACABÓ PAGAR HORAS EXTRAS PARA PASAR TIEMPOS</h2>
     <p style="margin: 0; max-width: 60ch; font-size: 20px; color: #3F5468">Los tiempos se anotan al borde de la piscina, no al día siguiente. Carril guarda cada dato del Club Náutico en el momento y lo ordena para el profe, el nadador y su familia.</p>
     <div style="align-self: stretch; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 36px; text-align: left">
-      <div style="display: flex; flex-direction: column; gap: 14px; padding: 30px 28px 34px; border-radius: 10px; background: #04182B; color: #E9F7F8"><span style="font-size: 15px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #B9D3D9">Herramientas</span><b style="font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: clamp(56px, 5vw, 72px); line-height: .95; text-transform: uppercase; color: #3FD0E0">5</b></div>
-      <div style="display: flex; flex-direction: column; gap: 14px; padding: 30px 28px 34px; border-radius: 10px; background: #04182B; color: #E9F7F8"><span style="font-size: 15px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #B9D3D9">Lugar</span><b style="font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: clamp(56px, 5vw, 72px); line-height: .95; text-transform: uppercase; color: #3FD0E0">Uno solo</b></div>
-      <div style="display: flex; flex-direction: column; gap: 14px; padding: 30px 28px 34px; border-radius: 10px; background: #04182B; color: #E9F7F8"><span style="font-size: 15px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #B9D3D9">Instalación</span><b style="font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: clamp(56px, 5vw, 72px); line-height: .95; text-transform: uppercase; color: #3FD0E0">Ninguna</b></div>
-      <div style="display: flex; flex-direction: column; gap: 14px; padding: 30px 28px 34px; border-radius: 10px; background: #04182B; color: #E9F7F8"><span style="font-size: 15px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #B9D3D9">Dispositivo</span><b style="font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: clamp(56px, 5vw, 72px); line-height: .95; text-transform: uppercase; color: #3FD0E0">Cualquier celular</b></div>
+      <div class="entra" style="--i:0; display: flex; flex-direction: column; gap: 14px; padding: 30px 28px 34px; border-radius: 10px; background: #04182B; color: #E9F7F8"><span style="font-size: 15px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #B9D3D9">Herramientas</span><b style="font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: clamp(56px, 5vw, 72px); line-height: .95; text-transform: uppercase; color: #3FD0E0"><span class="cuenta" data-cuenta="5">5</span></b></div>
+      <div class="entra" style="--i:1; display: flex; flex-direction: column; gap: 14px; padding: 30px 28px 34px; border-radius: 10px; background: #04182B; color: #E9F7F8"><span style="font-size: 15px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #B9D3D9">Lugar</span><b style="font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: clamp(56px, 5vw, 72px); line-height: .95; text-transform: uppercase; color: #3FD0E0">Uno solo</b></div>
+      <div class="entra" style="--i:2; display: flex; flex-direction: column; gap: 14px; padding: 30px 28px 34px; border-radius: 10px; background: #04182B; color: #E9F7F8"><span style="font-size: 15px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #B9D3D9">Instalación</span><b style="font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: clamp(56px, 5vw, 72px); line-height: .95; text-transform: uppercase; color: #3FD0E0">Ninguna</b></div>
+      <div class="entra" style="--i:3; display: flex; flex-direction: column; gap: 14px; padding: 30px 28px 34px; border-radius: 10px; background: #04182B; color: #E9F7F8"><span style="font-size: 15px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #B9D3D9">Dispositivo</span><b style="font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: clamp(56px, 5vw, 72px); line-height: .95; text-transform: uppercase; color: #3FD0E0">Cualquier celular</b></div>
     </div>
   </div>
 </section>
@@ -284,13 +352,13 @@ header > div > a.btn{flex:none;white-space:nowrap;padding:0 13px !important;font
     <h2 style="margin: 0; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: clamp(40px, 5.8vw, 76px); line-height: .95; text-transform: uppercase; text-align: center; text-wrap: balance">CINCO HERRAMIENTAS EN LA MISMA PÁGINA</h2>
     <p style="margin: 18px auto 56px; max-width: 62ch; font-size: 22px; line-height: 1.45; color: #B9D3D9; text-align: center; text-wrap: balance">Cada una resuelve un momento del entrenamiento en el Club Náutico. Todas comparten los mismos nadadores.</p>
     <div style="display: flex; flex-direction: column; border-top: 1px solid rgba(233,247,248,.14)">
-      <div style="display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; padding: 26px 0; border-bottom: 1px solid rgba(233,247,248,.14)"><span style="width: 66px; font-family: 'Bebas Neue', Impact, sans-serif; font-size: 54px; line-height: 1; color: #3FD0E0">1</span><h3 style="flex: 1 1 220px; margin: 0; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: 34px; line-height: 1; text-transform: uppercase">Asistencias</h3><p style="flex: 2 1 280px; margin: 0; color: #B9D3D9">Reportes inmediatos. Quién vino, quién llegó tarde y las notas del día, sincronizado entre profesores todo en una misma plataforma.&nbsp;</p><span class="solo-cel clave">Quién vino y quién llegó tarde, <span style="color: #3FD0E0">al instante.</span></span><span style="font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 8px 10px; border: 1px solid rgba(233,247,248,.14); border-radius: 4px; color: #CFE6EA">Profesores</span></div>
-      <div style="display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; padding: 26px 0; border-bottom: 1px solid rgba(233,247,248,.14)"><span style="width: 66px; font-family: 'Bebas Neue', Impact, sans-serif; font-size: 54px; line-height: 1; color: #3FD0E0">2</span><h3 style="flex: 1 1 220px; margin: 0; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: 34px; line-height: 1; text-transform: uppercase">Entrenamientos</h3><p style="flex: 2 1 280px; margin: 0; color: #B9D3D9">Analíticas de entrenamiento. Quién se está parando, a que ritmo deberían ir, todo sincronizado con sus mejores tiempos. Ya no es necesario adivinar quien lo está haciendo bien y quién lo está haciendo muy lento.&nbsp;</p><span class="solo-cel clave">Quién va bien y quién va lento, <span style="color: #3FD0E0">sin adivinar.</span></span><span style="font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 8px 10px; border: 1px solid rgba(233,247,248,.14); border-radius: 4px; color: #CFE6EA">Profesores</span></div>
-      <div style="display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; padding: 26px 0; border-bottom: 1px solid rgba(233,247,248,.14)"><span style="width: 66px; font-family: 'Bebas Neue', Impact, sans-serif; font-size: 54px; line-height: 1; color: #3FD0E0">3</span><h3 style="flex: 1 1 220px; margin: 0; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: 34px; line-height: 1; text-transform: uppercase">Tests de agua</h3><p style="flex: 2 1 280px; margin: 0; color: #B9D3D9">Salidas, pases, splits. SIN CUADERNOS, sin que se pierda un solo tiempo, todo desde la tablet o el celular.&nbsp;</p><span class="solo-cel clave"><span style="color: #3FD0E0">Sin cuadernos.</span> Ni un tiempo perdido.</span><span style="font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 8px 10px; border: 1px solid rgba(233,247,248,.14); border-radius: 4px; color: #CFE6EA">Profesores</span></div>
-      <div style="display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; padding: 26px 0; border-bottom: 1px solid rgba(233,247,248,.14)"><span style="width: 66px; font-family: 'Bebas Neue', Impact, sans-serif; font-size: 54px; line-height: 1; color: #3FD0E0">4</span><h3 style="flex: 1 1 220px; margin: 0; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: 34px; line-height: 1; text-transform: uppercase">Portal del nadador</h3><p style="flex: 2 1 280px; margin: 0; color: #B9D3D9">Al fin podemos mostrar a los padres todo el trabajo que se hace en el club. Mejores tiempos, tests, antropometrias. Toda la historia del nadador en el club en un solo portal&nbsp;</p><span class="solo-cel clave">Toda su historia, <span style="color: #3FD0E0">visible para los padres.</span></span><span style="font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 8px 10px; border: 1px solid rgba(233,247,248,.14); border-radius: 4px; color: #CFE6EA">Nadadores</span></div>
-      <div style="display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; padding: 26px 0; border-bottom: 1px solid rgba(233,247,248,.14)"><span style="width: 66px; font-family: 'Bebas Neue', Impact, sans-serif; font-size: 54px; line-height: 1; color: #3FD0E0">5</span><h3 style="flex: 1 1 220px; margin: 0; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: 34px; line-height: 1; text-transform: uppercase">Récords del club</h3><p style="flex: 2 1 280px; margin: 0; color: #B9D3D9">Récords y Top 10 en 25 y 50 m, relevos y aguas abiertas. Todo con tiempos oficiales de la FENA</p><span class="solo-cel clave"><span style="color: #3FD0E0">Top 10</span> en 25 y 50 m, relevos y aguas abiertas.</span><span style="font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 8px 10px; border: 1px solid rgba(233,247,248,.14); border-radius: 4px; color: #CFE6EA">Todos</span></div>
+      <div class="entra" style="--i:0; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; padding: 26px 0; border-bottom: 1px solid rgba(233,247,248,.14)"><span style="width: 66px; font-family: 'Bebas Neue', Impact, sans-serif; font-size: 54px; line-height: 1; color: #3FD0E0">1</span><h3 style="flex: 1 1 220px; margin: 0; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: 34px; line-height: 1; text-transform: uppercase">Asistencias</h3><p style="flex: 2 1 280px; margin: 0; color: #B9D3D9">Reportes inmediatos. Quién vino, quién llegó tarde y las notas del día, sincronizado entre profesores todo en una misma plataforma.&nbsp;</p><span class="solo-cel clave">Quién vino y quién llegó tarde, <span style="color: #3FD0E0">al instante.</span></span><span style="font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 8px 10px; border: 1px solid rgba(233,247,248,.14); border-radius: 4px; color: #CFE6EA">Profesores</span></div>
+      <div class="entra" style="--i:1; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; padding: 26px 0; border-bottom: 1px solid rgba(233,247,248,.14)"><span style="width: 66px; font-family: 'Bebas Neue', Impact, sans-serif; font-size: 54px; line-height: 1; color: #3FD0E0">2</span><h3 style="flex: 1 1 220px; margin: 0; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: 34px; line-height: 1; text-transform: uppercase">Entrenamientos</h3><p style="flex: 2 1 280px; margin: 0; color: #B9D3D9">Analíticas de entrenamiento. Quién se está parando, a que ritmo deberían ir, todo sincronizado con sus mejores tiempos. Ya no es necesario adivinar quien lo está haciendo bien y quién lo está haciendo muy lento.&nbsp;</p><span class="solo-cel clave">Quién va bien y quién va lento, <span style="color: #3FD0E0">sin adivinar.</span></span><span style="font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 8px 10px; border: 1px solid rgba(233,247,248,.14); border-radius: 4px; color: #CFE6EA">Profesores</span></div>
+      <div class="entra" style="--i:2; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; padding: 26px 0; border-bottom: 1px solid rgba(233,247,248,.14)"><span style="width: 66px; font-family: 'Bebas Neue', Impact, sans-serif; font-size: 54px; line-height: 1; color: #3FD0E0">3</span><h3 style="flex: 1 1 220px; margin: 0; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: 34px; line-height: 1; text-transform: uppercase">Tests de agua</h3><p style="flex: 2 1 280px; margin: 0; color: #B9D3D9">Salidas, pases, splits. SIN CUADERNOS, sin que se pierda un solo tiempo, todo desde la tablet o el celular.&nbsp;</p><span class="solo-cel clave"><span style="color: #3FD0E0">Sin cuadernos.</span> Ni un tiempo perdido.</span><span style="font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 8px 10px; border: 1px solid rgba(233,247,248,.14); border-radius: 4px; color: #CFE6EA">Profesores</span></div>
+      <div class="entra" style="--i:3; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; padding: 26px 0; border-bottom: 1px solid rgba(233,247,248,.14)"><span style="width: 66px; font-family: 'Bebas Neue', Impact, sans-serif; font-size: 54px; line-height: 1; color: #3FD0E0">4</span><h3 style="flex: 1 1 220px; margin: 0; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: 34px; line-height: 1; text-transform: uppercase">Portal del nadador</h3><p style="flex: 2 1 280px; margin: 0; color: #B9D3D9">Al fin podemos mostrar a los padres todo el trabajo que se hace en el club. Mejores tiempos, tests, antropometrias. Toda la historia del nadador en el club en un solo portal&nbsp;</p><span class="solo-cel clave">Toda su historia, <span style="color: #3FD0E0">visible para los padres.</span></span><span style="font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 8px 10px; border: 1px solid rgba(233,247,248,.14); border-radius: 4px; color: #CFE6EA">Nadadores</span></div>
+      <div class="entra" style="--i:4; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; padding: 26px 0; border-bottom: 1px solid rgba(233,247,248,.14)"><span style="width: 66px; font-family: 'Bebas Neue', Impact, sans-serif; font-size: 54px; line-height: 1; color: #3FD0E0">5</span><h3 style="flex: 1 1 220px; margin: 0; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: 34px; line-height: 1; text-transform: uppercase">Récords del club</h3><p style="flex: 2 1 280px; margin: 0; color: #B9D3D9">Récords y Top 10 en 25 y 50 m, relevos y aguas abiertas. Todo con tiempos oficiales de la FENA</p><span class="solo-cel clave"><span style="color: #3FD0E0">Top 10</span> en 25 y 50 m, relevos y aguas abiertas.</span><span style="font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 8px 10px; border: 1px solid rgba(233,247,248,.14); border-radius: 4px; color: #CFE6EA">Todos</span></div>
     </div>
-    <p style="margin: 90px 0 0; font-family: 'Bebas Neue', Impact, sans-serif; font-size: clamp(52px, 8.4vw, 124px); line-height: .92; text-transform: uppercase; text-align: center; text-wrap: balance"><span style="display: block">Menos horas extras,</span><span style="display: block; color: #3FD0E0">mejor experiencia de los profesores y nadadores</span></p>
+    <p class="entra-p" data-propio style="--i:0; margin: 90px 0 0; font-family: 'Bebas Neue', Impact, sans-serif; font-size: clamp(52px, 8.4vw, 124px); line-height: .92; text-transform: uppercase; text-align: center; text-wrap: balance"><span style="display: block">Menos horas extras,</span><span style="display: block; color: #3FD0E0">mejor experiencia de los profesores y nadadores</span></p>
   </div>
 </section>
 
@@ -299,7 +367,7 @@ header > div > a.btn{flex:none;white-space:nowrap;padding:0 13px !important;font
     <h2 style="margin: 0 auto; max-width: 19ch; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: clamp(54px, 9vw, 136px); line-height: .88; text-transform: uppercase; text-align: center; text-wrap: balance">Así funcionan las cinco herramientas</h2>
   </div>
 
-  <div class="pista" onMouseEnter="{{ entra }}" onMouseLeave="{{ sale }}" onPointerDown="{{ toca }}" onPointerUp="{{ suelta }}" aria-label="Galería de herramientas" style="position: relative; height: 560px; overflow: hidden; perspective: 1600px; touch-action: pan-y; user-select: none; margin-top: 24px">
+  <div class="pista" onMouseEnter="{{ entra }}" onMouseLeave="{{ sale }}" onPointerDown="{{ toca }}" onPointerMove="{{ mueve }}" onPointerUp="{{ suelta }}" onPointerCancel="{{ cancela }}" onLostPointerCapture="{{ cancela }}" aria-label="Galería de herramientas" style="position: relative; height: 560px; overflow: hidden; perspective: 1600px; touch-action: pan-y; user-select: none; margin-top: 24px">
 
     <article class="tarjeta" style="transform: {{ t0 }}; z-index: {{ z0 }}; opacity: {{ o0 }}; --v: {{ v0 }}"><span class="vela"></span>
       <div role="img" aria-label="Ejemplo de asistencias: gráfico semanal y lista del día con presentes, atrasos y faltas" style="height: 380px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; padding: 20px; border-radius: 16px; background: #0A2C48; font-size: 15px; font-variant-numeric: tabular-nums">
@@ -375,7 +443,7 @@ header > div > a.btn{flex:none;white-space:nowrap;padding:0 13px !important;font
     <button class="btn" type="button" onClick="{{ anterior }}" aria-label="Herramienta anterior" style="width: 56px; height: 56px; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid rgba(233,247,248,.4); background: #0A2C48; color: #E9F7F8; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
     <button class="btn" type="button" onClick="{{ alternar }}" aria-label="{{ etiquetaPausa }}" style="width: 56px; height: 56px; display: grid; place-items: center; border-radius: 50%; border: 0; background: #3FD0E0; color: #04182B; cursor: pointer"><sc-if value="{{ andando }}" hint-placeholder-val="{{ true }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg></sc-if><sc-if value="{{ detenido }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"></path></svg></sc-if></button>
     <button class="btn" type="button" onClick="{{ siguiente }}" aria-label="Herramienta siguiente" style="width: 56px; height: 56px; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid rgba(233,247,248,.4); background: #0A2C48; color: #E9F7F8; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
-    <span aria-live="off" style="min-width: 48px; font-variant-numeric: tabular-nums; color: #B9D3D9">{{ contador }}</span>
+    <span aria-live="off" style="min-width: 48px; display: inline-flex; align-items: flex-start; gap: .3em; font-variant-numeric: tabular-nums; color: #B9D3D9; line-height: 1.3em"><span style="display: inline-block; width: 1ch; height: 1.3em; overflow: hidden"><span class="ctr-t" style="display: block; transform: translateY(-33.3333%); will-change: transform"><span style="display: block; height: 1.3em">1</span><span style="display: block; height: 1.3em">1</span><span style="display: block; height: 1.3em">1</span></span></span><span>/ 5</span></span>
     </div>
   </div>
 </section>
@@ -386,22 +454,22 @@ header > div > a.btn{flex:none;white-space:nowrap;padding:0 13px !important;font
     <p style="margin: 22px 0 56px; max-width: 54ch; color: #B9D3D9">Profesores y nadadores del Club Náutico escriben su usuario y su clave en la misma pantalla. Los récords están abiertos para todos.&nbsp; Usuarios diferenciados para total control&nbsp;</p>
     <p class="solo-cel lema">Un solo ingreso. <span style="color: #3FD0E0">Cada quien ve lo suyo.</span></p>
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px">
-      <div style="border-top: 1px solid rgba(233,247,248,.14); padding-top: 34px"><span style="font-family: 'Bebas Neue', Impact, sans-serif; font-size: 20px; letter-spacing: .08em; color: #3FD0E0">Profesores</span><h3 style="margin: 14px 0 0; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: 40px; line-height: 1; text-transform: uppercase">Todo a un toque</h3><p style="margin: 12px 0 0; color: #B9D3D9">Un panel con asistencias, entrenamientos y tests, la ficha de cada nadador, comparador de hasta 4 y armado de postas.</p><div class="solo-cel chips"><span>Asistencias</span><span>Entrenamientos</span><span>Tests</span><span>Postas</span></div></div>
-      <div style="border-top: 1px solid rgba(233,247,248,.14); padding-top: 34px"><span style="font-family: 'Bebas Neue', Impact, sans-serif; font-size: 20px; letter-spacing: .08em; color: #3FD0E0">Nadadores y familias</span><h3 style="margin: 14px 0 0; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: 40px; line-height: 1; text-transform: uppercase">Su propio portal</h3><p style="margin: 12px 0 0; color: #B9D3D9">Su ficha, sus marcas y su progreso, con su propia clave. Si la olvida, el entrenador le da un código temporal.</p><div class="solo-cel chips"><span>Sus marcas</span><span>Su progreso</span><span>Su clave</span></div></div>
-      <div style="border-top: 1px solid rgba(233,247,248,.14); padding-top: 34px"><span style="font-family: 'Bebas Neue', Impact, sans-serif; font-size: 20px; letter-spacing: .08em; color: #3FD0E0">Todo el club</span><h3 style="margin: 14px 0 0; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: 40px; line-height: 1; text-transform: uppercase">Récords abiertos</h3><p style="margin: 12px 0 0; color: #B9D3D9">Un enlace para compartir los récords y el Top 10, que se puede agregar a la pantalla de inicio.</p><div class="solo-cel chips"><span>Récords</span><span>Top 10</span><span>Un enlace</span></div></div>
+      <div style="border-top: 1px solid rgba(233,247,248,.14); padding-top: 34px"><span style="font-family: 'Bebas Neue', Impact, sans-serif; font-size: 20px; letter-spacing: .08em; color: #3FD0E0">Profesores</span><h3 style="margin: 14px 0 0; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: 40px; line-height: 1; text-transform: uppercase">Todo a un toque</h3><p style="margin: 12px 0 0; color: #B9D3D9">Un panel con asistencias, entrenamientos y tests, la ficha de cada nadador, comparador de hasta 4 y armado de postas.</p><div class="solo-cel chips" data-propio><span class="entra-p chip" style="--i:0">Asistencias</span><span class="entra-p chip" style="--i:1">Entrenamientos</span><span class="entra-p chip" style="--i:2">Tests</span><span class="entra-p chip" style="--i:3">Postas</span></div></div>
+      <div style="border-top: 1px solid rgba(233,247,248,.14); padding-top: 34px"><span style="font-family: 'Bebas Neue', Impact, sans-serif; font-size: 20px; letter-spacing: .08em; color: #3FD0E0">Nadadores y familias</span><h3 style="margin: 14px 0 0; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: 40px; line-height: 1; text-transform: uppercase">Su propio portal</h3><p style="margin: 12px 0 0; color: #B9D3D9">Su ficha, sus marcas y su progreso, con su propia clave. Si la olvida, el entrenador le da un código temporal.</p><div class="solo-cel chips" data-propio><span class="entra-p chip" style="--i:0">Sus marcas</span><span class="entra-p chip" style="--i:1">Su progreso</span><span class="entra-p chip" style="--i:2">Su clave</span></div></div>
+      <div style="border-top: 1px solid rgba(233,247,248,.14); padding-top: 34px"><span style="font-family: 'Bebas Neue', Impact, sans-serif; font-size: 20px; letter-spacing: .08em; color: #3FD0E0">Todo el club</span><h3 style="margin: 14px 0 0; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: 40px; line-height: 1; text-transform: uppercase">Récords abiertos</h3><p style="margin: 12px 0 0; color: #B9D3D9">Un enlace para compartir los récords y el Top 10, que se puede agregar a la pantalla de inicio.</p><div class="solo-cel chips" data-propio><span class="entra-p chip" style="--i:0">Récords</span><span class="entra-p chip" style="--i:1">Top 10</span><span class="entra-p chip" style="--i:2">Un enlace</span></div></div>
     </div>
   </div>
 </section>
 
 <section id="seguridad" style="padding: 130px 20px; background: #3FD0E0; color: #04182B">
   <div style="max-width: 1200px; margin: 0 auto">
-    <h2 style="margin: 0; max-width: 16ch; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: clamp(48px, 7vw, 96px); line-height: .9; text-transform: uppercase">Datos de menores, bajo llave</h2>
+    <h2 style="margin: 0; max-width: 16ch; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: clamp(48px, 7vw, 96px); line-height: .9; text-transform: uppercase">Datos de menores, bajo llave<svg class="candado" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2.5"></rect><path class="arco" d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg></h2>
     <p style="margin: 22px 0 56px; max-width: 54ch; color: #0B3A4C">Cada nadador entra a lo suyo con su clave. Los profesores ven a los nadadores del Club Náutico. Solo los récords son abiertos.</p>
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px">
-      <div style="border-top: 2px solid #04182B; padding-top: 16px"><h3 style="margin: 0; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: 30px; line-height: 1; text-transform: uppercase">Fichas cifradas</h3><p style="margin: 10px 0 0; color: #0B3A4C">Los datos de un nadador solo se abren con su clave.</p></div>
-      <div style="border-top: 2px solid #04182B; padding-top: 16px"><h3 style="margin: 0; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: 30px; line-height: 1; text-transform: uppercase">Freno a intrusos</h3><p style="margin: 10px 0 0; color: #0B3A4C">Los intentos de ingreso repetidos se bloquean solos.</p></div>
-      <div style="border-top: 2px solid #04182B; padding-top: 16px"><h3 style="margin: 0; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: 30px; line-height: 1; text-transform: uppercase">Celular compartido</h3><p style="margin: 10px 0 0; color: #0B3A4C">Al salir, el equipo no guarda la sesión de nadie.</p></div>
-      <div style="border-top: 2px solid #04182B; padding-top: 16px"><h3 style="margin: 0; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: 30px; line-height: 1; text-transform: uppercase">En la nube</h3><p style="margin: 10px 0 0; color: #0B3A4C">Sin instalar nada. Funciona en el navegador del celular.</p></div>
+      <div class="entra" style="--i:0; border-top: 2px solid #04182B; padding-top: 16px"><h3 style="margin: 0; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: 30px; line-height: 1; text-transform: uppercase">Fichas cifradas</h3><p style="margin: 10px 0 0; color: #0B3A4C">Los datos de un nadador solo se abren con su clave.</p></div>
+      <div class="entra" style="--i:1; border-top: 2px solid #04182B; padding-top: 16px"><h3 style="margin: 0; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: 30px; line-height: 1; text-transform: uppercase">Freno a intrusos</h3><p style="margin: 10px 0 0; color: #0B3A4C">Los intentos de ingreso repetidos se bloquean solos.</p></div>
+      <div class="entra" style="--i:2; border-top: 2px solid #04182B; padding-top: 16px"><h3 style="margin: 0; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: 30px; line-height: 1; text-transform: uppercase">Celular compartido</h3><p style="margin: 10px 0 0; color: #0B3A4C">Al salir, el equipo no guarda la sesión de nadie.</p></div>
+      <div class="entra" style="--i:3; border-top: 2px solid #04182B; padding-top: 16px"><h3 style="margin: 0; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: 30px; line-height: 1; text-transform: uppercase">En la nube</h3><p style="margin: 10px 0 0; color: #0B3A4C">Sin instalar nada. Funciona en el navegador del celular.</p></div>
     </div>
   </div>
 </section>
@@ -440,7 +508,7 @@ header > div > a.btn{flex:none;white-space:nowrap;padding:0 13px !important;font
       <h2 style="margin: 0; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(54px, 9vw, 136px); line-height: .88">Todo Carril por $50 más</h2>
       <p style="margin: 22px 0 0; max-width: 56ch; font-size: 22px; line-height: 1.45; color: #CFE6EA">Martes y jueves dejo de trabajar como entrenador y nado con el equipo. Con lo que el club deja de pagar esos días, Carril le cuesta solo $50 más al mes.</p>
     </div>
-    <div class="semana" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px"><div class="dia" style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 18px 4px; border-radius: 10px; background: rgba(4,24,43,.6); color: #E9F7F8"><b style="font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 46px; line-height: 1">Lu</b><span style="font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase">Profe</span></div><div class="dia" style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 18px 4px; border-radius: 10px; background: #FFD451; color: #14120A"><b style="font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 46px; line-height: 1">Ma</b><span style="font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase">Nado</span></div><div class="dia" style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 18px 4px; border-radius: 10px; background: rgba(4,24,43,.6); color: #E9F7F8"><b style="font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 46px; line-height: 1">Mi</b><span style="font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase">Profe</span></div><div class="dia" style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 18px 4px; border-radius: 10px; background: #FFD451; color: #14120A"><b style="font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 46px; line-height: 1">Ju</b><span style="font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase">Nado</span></div><div class="dia" style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 18px 4px; border-radius: 10px; background: rgba(4,24,43,.6); color: #E9F7F8"><b style="font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 46px; line-height: 1">Vi</b><span style="font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase">Profe</span></div><div class="dia" style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 18px 4px; border-radius: 10px; background: rgba(4,24,43,.6); color: #E9F7F8"><b style="font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 46px; line-height: 1">Sá</b><span style="font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase">Profe</span></div><div class="dia" style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 18px 4px; border-radius: 10px; background: rgba(4,24,43,.6); color: #E9F7F8"><b style="font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 46px; line-height: 1">Do</b><span style="font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase">Profe</span></div></div>
+    <div class="semana" data-propio style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px"><div class="dia" style="--i:0; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 18px 4px; border-radius: 10px; background: rgba(4,24,43,.6); color: #E9F7F8"><b style="font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 46px; line-height: 1">Lu</b><span style="font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase">Profe</span></div><div class="dia gira" style="--i:1; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 18px 4px; border-radius: 10px; background: #FFD451; color: #14120A"><b style="font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 46px; line-height: 1">Ma</b><span style="font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase">Nado</span><div class="cara-p" aria-hidden="true"><b style="font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 46px; line-height: 1">Ma</b><span style="font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase">Profe</span></div></div><div class="dia" style="--i:2; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 18px 4px; border-radius: 10px; background: rgba(4,24,43,.6); color: #E9F7F8"><b style="font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 46px; line-height: 1">Mi</b><span style="font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase">Profe</span></div><div class="dia gira" style="--i:3; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 18px 4px; border-radius: 10px; background: #FFD451; color: #14120A"><b style="font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 46px; line-height: 1">Ju</b><span style="font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase">Nado</span><div class="cara-p" aria-hidden="true"><b style="font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 46px; line-height: 1">Ju</b><span style="font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase">Profe</span></div></div><div class="dia" style="--i:4; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 18px 4px; border-radius: 10px; background: rgba(4,24,43,.6); color: #E9F7F8"><b style="font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 46px; line-height: 1">Vi</b><span style="font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase">Profe</span></div><div class="dia" style="--i:5; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 18px 4px; border-radius: 10px; background: rgba(4,24,43,.6); color: #E9F7F8"><b style="font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 46px; line-height: 1">Sá</b><span style="font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase">Profe</span></div><div class="dia" style="--i:6; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 18px 4px; border-radius: 10px; background: rgba(4,24,43,.6); color: #E9F7F8"><b style="font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 46px; line-height: 1">Do</b><span style="font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase">Profe</span></div></div>
     <div class="cuentas" style="display: flex; flex-direction: column; font-variant-numeric: tabular-nums">
       <div class="cifra" style="display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 4px 20px; padding: 14px 0; border-top: 1px solid rgba(233,247,248,.25)"><span style="font-size: 20px; font-weight: 600">Martes y jueves que el club deja de pagar, al mes</span><b style="font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(56px, 6vw, 84px); line-height: 1; color: #E9F7F8">−$200</b></div>
       <div class="cifra" style="display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 4px 20px; padding: 14px 0; border-top: 1px solid rgba(233,247,248,.25)"><span style="font-size: 20px; font-weight: 600">Carril, las cinco herramientas, al mes</span><b style="font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(56px, 6vw, 84px); line-height: 1; color: #E9F7F8">+$250</b></div>
@@ -453,8 +521,8 @@ header > div > a.btn{flex:none;white-space:nowrap;padding:0 13px !important;font
 <section id="valor" style="padding: 130px 20px; background: #EEE8DC; color: #0B2236">
   <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
     <h2 style="margin: 0; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(48px, 7vw, 96px); line-height: .9">Por qué le conviene al club</h2>
-    <div class="factores" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px"><div class="factor" style="display: flex; flex-direction: column; gap: 14px; padding: 30px 28px 34px; border-radius: 10px; background: #04182B; color: #E9F7F8"><span style="font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #B9D3D9">↑ Lo que gana el club</span><b style="font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(36px, 3.6vw, 52px); line-height: .95; color: #3FD0E0">Mayores más fuertes</b><p style="margin: 0; font-size: 17px; color: #B9D3D9">Hoy solemos quedar 3.º o 4.º y perdemos puntos en mayores. Entrenando puedo ganar más puestos. Y el trabajo de la piscina, por fin, se puede mostrar.</p><span class="solo-cel">Más puestos y el trabajo a la vista</span></div><div class="factor" style="display: flex; flex-direction: column; gap: 14px; padding: 30px 28px 34px; border-radius: 10px; background: #04182B; color: #E9F7F8"><span style="font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #B9D3D9">↑ Por qué va a funcionar</span><b style="font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(36px, 3.6vw, 52px); line-height: .95; color: #3FD0E0">Ya está en uso</b><p style="margin: 0; font-size: 17px; color: #B9D3D9">Tres meses de desarrollo. Dos profes ya toman asistencias: se ve quién viene, las notas son más reales y en competencias se mide la mejora en cada prueba.</p><span class="solo-cel">2 profes ya toman asistencias</span></div><div class="factor" style="display: flex; flex-direction: column; gap: 14px; padding: 30px 28px 34px; border-radius: 10px; background: #04182B; color: #E9F7F8"><span style="font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #B9D3D9">↓ Cuánto hay que esperar</span><b style="font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(36px, 3.6vw, 52px); line-height: .95; color: #3FD0E0">Cero espera</b><p style="margin: 0; font-size: 17px; color: #B9D3D9">El sistema ya está funcionando. Con una capacitación de media hora, todos los profes pueden usarlo.</p><span class="solo-cel">Se aprende en media hora</span></div><div class="factor" style="display: flex; flex-direction: column; gap: 14px; padding: 30px 28px 34px; border-radius: 10px; background: #04182B; color: #E9F7F8"><span style="font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #B9D3D9">↓ Qué le cuesta al club</span><b style="font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(36px, 3.6vw, 52px); line-height: .95; color: #3FD0E0">$50 más</b><p style="margin: 0; font-size: 17px; color: #B9D3D9">Martes y jueves hay otros entrenadores disponibles. Sin pagarles más, ni horas extras por pasar a mano tiempos y antropometrías.</p><span class="solo-cel">Sin horas extras para pasar datos</span></div></div>
-    <div class="garantia" style="padding: 38px 34px; border-radius: 18px; background: #FFD451; color: #14120A; text-align: center">
+    <div class="factores" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px"><div class="factor entra" style="--i:0; display: flex; flex-direction: column; gap: 14px; padding: 30px 28px 34px; border-radius: 10px; background: #04182B; color: #E9F7F8"><span style="font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #B9D3D9">↑ Lo que gana el club</span><b style="font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(36px, 3.6vw, 52px); line-height: .95; color: #3FD0E0">Mayores más fuertes</b><p style="margin: 0; font-size: 17px; color: #B9D3D9">Hoy solemos quedar 3.º o 4.º y perdemos puntos en mayores. Entrenando puedo ganar más puestos. Y el trabajo de la piscina, por fin, se puede mostrar.</p><span class="solo-cel">Más puestos y el trabajo a la vista</span></div><div class="factor entra" style="--i:1; display: flex; flex-direction: column; gap: 14px; padding: 30px 28px 34px; border-radius: 10px; background: #04182B; color: #E9F7F8"><span style="font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #B9D3D9">↑ Por qué va a funcionar</span><b style="font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(36px, 3.6vw, 52px); line-height: .95; color: #3FD0E0">Ya está en uso</b><p style="margin: 0; font-size: 17px; color: #B9D3D9">Tres meses de desarrollo. Dos profes ya toman asistencias: se ve quién viene, las notas son más reales y en competencias se mide la mejora en cada prueba.</p><span class="solo-cel">2 profes ya toman asistencias</span></div><div class="factor entra" style="--i:2; display: flex; flex-direction: column; gap: 14px; padding: 30px 28px 34px; border-radius: 10px; background: #04182B; color: #E9F7F8"><span style="font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #B9D3D9">↓ Cuánto hay que esperar</span><b style="font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(36px, 3.6vw, 52px); line-height: .95; color: #3FD0E0">Cero espera</b><p style="margin: 0; font-size: 17px; color: #B9D3D9">El sistema ya está funcionando. Con una capacitación de media hora, todos los profes pueden usarlo.</p><span class="solo-cel">Se aprende en media hora</span></div><div class="factor entra" style="--i:3; display: flex; flex-direction: column; gap: 14px; padding: 30px 28px 34px; border-radius: 10px; background: #04182B; color: #E9F7F8"><span style="font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #B9D3D9">↓ Qué le cuesta al club</span><b style="font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(36px, 3.6vw, 52px); line-height: .95; color: #3FD0E0">$50 más</b><p style="margin: 0; font-size: 17px; color: #B9D3D9">Martes y jueves hay otros entrenadores disponibles. Sin pagarles más, ni horas extras por pasar a mano tiempos y antropometrías.</p><span class="solo-cel">Sin horas extras para pasar datos</span></div></div>
+    <div class="garantia sello" data-propio style="padding: 38px 34px; border-radius: 18px; background: #FFD451; color: #14120A; text-align: center">
       <b style="display: block; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(48px, 7vw, 96px); line-height: .95">3 meses de prueba</b>
       <span style="display: block; margin-top: 10px; font-size: 22px; font-weight: 600">Si no les convence, volvemos al horario de hoy.</span>
     </div>
@@ -465,13 +533,19 @@ header > div > a.btn{flex:none;white-space:nowrap;padding:0 13px !important;font
   <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px">
     <h2 style="flex: 1 1 320px; margin: 0; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: clamp(48px, 7vw, 96px); line-height: .9; text-transform: uppercase">Antes de lanzarte</h2>
     <div style="flex: 1.4 1 420px; min-width: 0; display: flex; flex-direction: column">
-      <div style="border-top: 1.5px solid #0B2236; padding: 22px 0"><h3 style="margin: 0; font-size: 20px; font-weight: 700">¿Hay que instalar algo?</h3><p style="margin: 8px 0 0; color: #3F5468">No. Se abre en el navegador del celular o de la computadora.</p></div>
-      <div style="border-top: 1.5px solid #0B2236; padding: 22px 0"><h3 style="margin: 0; font-size: 20px; font-weight: 700">¿Qué pasa si se corta la señal en la piscina?</h3><p style="margin: 8px 0 0; color: #3F5468">En los tests de agua, si ya entraste, sigues tomando tiempos y se envían al volver la conexión. Para crear un test o entrar por primera vez necesitas internet.</p></div>
-      <div style="border-top: 1.5px solid #0B2236; padding: 22px 0"><h3 style="margin: 0; font-size: 20px; font-weight: 700">¿Pueden anotar varios profesores a la vez?</h3><p style="margin: 8px 0 0; color: #3F5468">Sí. Varios celulares trabajan en el mismo test con el mismo ID.</p></div>
-      <div style="border-top: 1.5px solid #0B2236; padding: 22px 0"><h3 style="margin: 0; font-size: 20px; font-weight: 700">¿Quién puede ver los datos de un nadador?</h3><p style="margin: 8px 0 0; color: #3F5468">El propio nadador con su clave y los profesores del Club Náutico. Los récords, con nombres y marcas, son abiertos.</p></div>
-      <div style="border-top: 1.5px solid #0B2236; border-bottom: 1.5px solid #0B2236; padding: 22px 0"><h3 style="margin: 0; font-size: 20px; font-weight: 700">¿Y si un nadador olvida su clave?</h3><p style="margin: 8px 0 0; color: #3F5468">El entrenador le genera un código temporal y el nadador elige una clave nueva.</p></div>
+      <div class="entra" style="--i:0; border-top: 1.5px solid #0B2236; padding: 0"><h3 style="margin: 0; font-size: 20px; font-weight: 700"><button type="button" class="faq-b" id="faq-b0" aria-expanded="true" aria-controls="faq-p0">¿Hay que instalar algo?<svg class="faq-ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button></h3><div class="faq-p abre" id="faq-p0" role="region" aria-labelledby="faq-b0"><div class="faq-in"><p style="margin: 0; color: #3F5468">No. Se abre en el navegador del celular o de la computadora.</p></div></div></div>
+      <div class="entra" style="--i:1; border-top: 1.5px solid #0B2236; padding: 0"><h3 style="margin: 0; font-size: 20px; font-weight: 700"><button type="button" class="faq-b" id="faq-b1" aria-expanded="false" aria-controls="faq-p1">¿Qué pasa si se corta la señal en la piscina?<svg class="faq-ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button></h3><div class="faq-p" id="faq-p1" role="region" aria-labelledby="faq-b1"><div class="faq-in"><p style="margin: 0; color: #3F5468">En los tests de agua, si ya entraste, sigues tomando tiempos y se envían al volver la conexión. Para crear un test o entrar por primera vez necesitas internet.</p></div></div></div>
+      <div class="entra" style="--i:2; border-top: 1.5px solid #0B2236; padding: 0"><h3 style="margin: 0; font-size: 20px; font-weight: 700"><button type="button" class="faq-b" id="faq-b2" aria-expanded="false" aria-controls="faq-p2">¿Pueden anotar varios profesores a la vez?<svg class="faq-ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button></h3><div class="faq-p" id="faq-p2" role="region" aria-labelledby="faq-b2"><div class="faq-in"><p style="margin: 0; color: #3F5468">Sí. Varios celulares trabajan en el mismo test con el mismo ID.</p></div></div></div>
+      <div class="entra" style="--i:3; border-top: 1.5px solid #0B2236; padding: 0"><h3 style="margin: 0; font-size: 20px; font-weight: 700"><button type="button" class="faq-b" id="faq-b3" aria-expanded="false" aria-controls="faq-p3">¿Quién puede ver los datos de un nadador?<svg class="faq-ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button></h3><div class="faq-p" id="faq-p3" role="region" aria-labelledby="faq-b3"><div class="faq-in"><p style="margin: 0; color: #3F5468">El propio nadador con su clave y los profesores del Club Náutico. Los récords, con nombres y marcas, son abiertos.</p></div></div></div>
+      <div class="entra" style="--i:4; border-top: 1.5px solid #0B2236; border-bottom: 1.5px solid #0B2236; padding: 0"><h3 style="margin: 0; font-size: 20px; font-weight: 700"><button type="button" class="faq-b" id="faq-b4" aria-expanded="false" aria-controls="faq-p4">¿Y si un nadador olvida su clave?<svg class="faq-ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button></h3><div class="faq-p" id="faq-p4" role="region" aria-labelledby="faq-b4"><div class="faq-in"><p style="margin: 0; color: #3F5468">El entrenador le genera un código temporal y el nadador elige una clave nueva.</p></div></div></div>
     </div>
   </div>
+</section>
+
+<section id="cierre">
+  <svg class="cierre-check" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29"></circle><path d="M19 33l9 9 17-19"></path></svg>
+  <h2 class="entra" style="--i:1; margin: 0 0 36px; max-width: 14ch; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: clamp(52px, 9vw, 120px); line-height: .9; text-transform: uppercase; text-wrap: balance">Ya está construido. Solo falta empezar.</h2>
+  <div class="entra" style="--i:3"><a class="btn" href="#precios" style="display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 6px; background: #3FD0E0; color: #04182B; font-weight: 600; font-size: 16px; text-decoration: none">Ver la propuesta otra vez<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg></a></div>
 </section>
 
 
@@ -526,9 +600,43 @@ function prepara(raiz, v) {
 }
 
 
+function bezier(x1, y1, x2, y2) {
+  return (t) => {
+    if (t <= 0) return 0; if (t >= 1) return 1;
+    let lo = 0, hi = 1, s = t;
+    for (let k = 0; k < 24; k++) {
+      const bx = 3 * (1 - s) * (1 - s) * s * x1 + 3 * (1 - s) * s * s * x2 + s * s * s;
+      if (bx < t) lo = s; else hi = s;
+      s = (lo + hi) / 2;
+    }
+    return 3 * (1 - s) * (1 - s) * s * y1 + 3 * (1 - s) * s * s * y2 + s * s * s;
+  };
+}
 class Component extends DCLogic {
   state = { i: 0, p: 0, andando: true };
   componentDidMount() {
+    this.ctrIdx = 0;
+    this.quieto = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    try {
+      // Entradas: solo se ocultan si hay JS y IntersectionObserver; sin ellos todo queda visible.
+      if (typeof IntersectionObserver !== 'undefined') {
+        document.documentElement.classList.add('js-motion');
+        this.entrada = new IntersectionObserver((lista) => {
+          for (const e of lista) {
+            // Si un salto de scroll se pasó de largo la sección, también se revela (queda visible al volver).
+            if (!e.isIntersecting && e.boundingClientRect.bottom > 0) continue;
+            const n = e.target;
+            this.entrada.unobserve(n);
+            if (n.tagName === 'SECTION') {
+              n.classList.add('visto');
+              if (n.id === 'manifiesto') this.contar(n);
+            } else n.classList.add('vista-p');
+          }
+        }, { threshold: 0.15 });
+        document.querySelectorAll('section').forEach((n) => this.entrada.observe(n));
+        document.querySelectorAll('[data-propio]').forEach((n) => this.entrada.observe(n));
+      }
+    } catch (err) { document.documentElement.classList.remove('js-motion'); }
     try {
       if (typeof IntersectionObserver !== 'undefined') {
         this.vigia = new IntersectionObserver((lista) => {
@@ -537,13 +645,58 @@ class Component extends DCLogic {
         document.querySelectorAll('section, .agua-tex, .cinta, .latido, .casilla, .tacha, .total').forEach((n) => this.vigia.observe(n));
       }
     } catch (err) {}
-    this.quieto = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    try {
+      // Acordeón de Preguntas: delegación de un solo clic; varias filas pueden estar abiertas. Solo con .js-motion (sin él todo queda abierto).
+      const pq = document.getElementById('preguntas');
+      if (pq && document.documentElement.classList.contains('js-motion')) {
+        const alternar = (ev) => {
+          const b = ev.target.closest && ev.target.closest('.faq-b');
+          if (!b || !pq.contains(b)) return;
+          const abre = b.getAttribute('aria-expanded') !== 'true';
+          b.setAttribute('aria-expanded', abre ? 'true' : 'false');
+          const panel = document.getElementById(b.getAttribute('aria-controls'));
+          if (panel) panel.classList.toggle('abre', abre);
+        };
+        pq.addEventListener('click', alternar);
+        this.faqOff = () => pq.removeEventListener('click', alternar);
+      }
+    } catch (err) {}
+    try {
+      // Propuesta: .juega se pone al entrar (≥35 % o lo máximo posible) y se quita al salir; al volver la secuencia corre de nuevo.
+      const pr = document.getElementById('precios');
+      if (pr && typeof IntersectionObserver !== 'undefined') {
+        const marcas = []; for (let t = 0; t <= 20; t++) marcas.push(t / 20);
+        this.juego = new IntersectionObserver((lista) => {
+          for (const e of lista) {
+            const vis = e.intersectionRect.height;
+            // Armar (.juega, en pausa en el primer fotograma) desde el primer píxel; correr (.corre) al llegar al umbral.
+            if (!e.isIntersecting || vis < 1) { pr.classList.remove('juega'); pr.classList.remove('corre'); }
+            else {
+              pr.classList.add('juega');
+              if (vis >= Math.min(e.boundingClientRect.height * 0.35, window.innerHeight * 0.4)) pr.classList.add('corre');
+            }
+          }
+        }, { threshold: marcas });
+        this.juego.observe(pr);
+      }
+    } catch (err) {}
     if (this.quieto) this.setState({ andando: false });
     this.reloj = setInterval(() => {
-      if (this.state.andando && !this.encima) this.mover(1);
+      if (this.state.andando && !this.encima && !this.arrastrando && performance.now() - (this.ultimo || 0) > 3500) this.mover(1);
     }, 4500);
   }
-  componentWillUnmount() { if (this.vigia) this.vigia.disconnect(); clearInterval(this.reloj); cancelAnimationFrame(this.cuadro); }
+  // El «5» de Carril cuenta de 0 a 5 en pasos de ~70 ms (ancho fijo, cifras tabulares).
+  contar(sec) {
+    if (this.quieto) return;
+    const el = sec.querySelector('[data-cuenta]');
+    if (!el) return;
+    const fin = parseInt(el.getAttribute('data-cuenta'), 10);
+    let v = 0;
+    el.textContent = '0';
+    const paso = () => { v += 1; el.textContent = String(v); if (v < fin) this.tcuenta = setTimeout(paso, 70); };
+    this.tcuenta = setTimeout(paso, 160);
+  }
+  componentWillUnmount() { if (this.entrada) this.entrada.disconnect(); clearTimeout(this.tcuenta); if (this.vigia) this.vigia.disconnect(); if (this.juego) this.juego.disconnect(); clearInterval(this.reloj); if (this.faqOff) this.faqOff(); cancelAnimationFrame(this.cuadro); }
   // p es la posición continua del carrusel: todas las cartas recorren la misma curva cuadro a cuadro.
   // Durante el giro se escribe directo en las tarjetas (una sola escritura de style por tarjeta y cuadro,
   // solo transform/opacity/z-index/--v) y no se pasa por setState; al terminar se sincroniza el estado.
@@ -579,10 +732,17 @@ class Component extends DCLogic {
     return true;
   }
   mover(paso) {
-    const destino = (this.destino || 0) + paso;
+    this.ultimo = performance.now();
+    this.ir((this.destino || 0) + paso, paso < 0 ? -1 : 1, 1100, null);
+  }
+  // Lleva el carrusel a la posición entera «destino» desde la posición actual (interrumpible).
+  // dur/curva: botones y reloj = 1100 ms ease-in-out; al soltar el dedo = ease-out corto.
+  ir(destino, dir, dur, curva) {
+    const antes = this.destino || 0;
     this.destino = destino;
     const i = ((destino % 5) + 5) % 5;
     cancelAnimationFrame(this.cuadro);
+    if (i !== this.ctrIdx) this.rueda(i, destino === antes ? dir : (destino > antes ? 1 : -1));
     if (this.quieto) { this.pp = destino; this.setState({ i, p: destino }); return; }
     const desde = this.pos();
     this.cartas = Array.from(document.querySelectorAll('.tarjeta'));
@@ -590,8 +750,8 @@ class Component extends DCLogic {
     let inicio = null;
     const dibuja = (ahora) => {
       if (inicio === null) inicio = ahora;
-      const t = Math.min(1, (ahora - inicio) / 1100);
-      const suave = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      const t = Math.min(1, (ahora - inicio) / dur);
+      const suave = curva ? curva(t) : (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
       const p = desde + (destino - desde) * suave;
       this.pp = p;
       if (t < 1) {
@@ -603,14 +763,99 @@ class Component extends DCLogic {
     };
     this.cuadro = requestAnimationFrame(dibuja);
   }
+  // Contador «n / 5»: columna de 3 líneas [a, b, a] dentro de una ventana con overflow:hidden. Se anima solo transform
+  // (WAAPI) y se escribe por referencia: el render no lo toca. Avanzar = sube; retroceder = baja. Termina con sobrepresión leve.
+  rueda(i, dir) {
+    const t = document.querySelector('.ctr-t');
+    const nuevo = String(i + 1);
+    const viejo = this.ctrIdx === undefined ? nuevo : String(this.ctrIdx + 1);
+    this.ctrIdx = i;
+    if (!t) return;
+    const l = t.children;
+    if (this.ctrAnim) { try { this.ctrAnim.cancel(); } catch (e) {} this.ctrAnim = null; }
+    const fin = () => { l[0].textContent = nuevo; l[1].textContent = nuevo; l[2].textContent = nuevo; this.ctrAnim = null; };
+    if (this.quieto || !t.animate) { fin(); return; }
+    let a, b;
+    if (dir > 0) { l[0].textContent = viejo; l[1].textContent = nuevo; l[2].textContent = nuevo; a = 'translateY(0)'; }
+    else { l[0].textContent = nuevo; l[1].textContent = nuevo; l[2].textContent = viejo; a = 'translateY(-66.6667%)'; }
+    b = 'translateY(-33.3333%)';
+    const an = t.animate([{ transform: a }, { transform: b }], { duration: 300, easing: 'cubic-bezier(.34,1.56,.64,1)' });
+    this.ctrAnim = an;
+    an.onfinish = () => { if (this.ctrAnim === an) fin(); };
+    an.oncancel = () => {};
+  }
+  // Arrastre 1:1: la posición continua sigue al dedo (dx / paso entre tarjetas). Un clic sin mover no hace nada.
+  pasoPx() { return Math.min(335, Math.max(170, 0.24 * document.documentElement.clientWidth)); }
+  toca(e) {
+    if (e.isPrimary === false || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    // Un toque nuevo siempre parte de estado limpio: si había un arrastre huérfano, se asienta antes.
+    if (this.arr && this.arr.activo) this.acaba(this.arr, 0, true);
+    this.arrastrando = false;
+    const a = this.arr = { id: e.pointerId, x0: e.clientX, y0: e.clientY, activo: false, ignora: false, m: [] };
+    a.el = e.currentTarget || document.querySelector('.pista');
+    a.base = this.pos();
+  }
+  mueve(e) {
+    const a = this.arr;
+    if (!a || a.ignora || e.pointerId !== a.id) return;
+    const dx = e.clientX - a.x0, dy = e.clientY - a.y0;
+    if (!a.activo) {
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < 8) return;
+      if (Math.abs(dy) > Math.abs(dx)) { a.ignora = true; return; }
+      // Empieza el arrastre: se toma el mando, se detiene la animación en curso y se pausa el auto-avance.
+      a.activo = true; a.x0 = e.clientX; a.ref = Math.round(a.base);
+      this.arrastrando = true;
+      cancelAnimationFrame(this.cuadro);
+      this.cartas = Array.from(document.querySelectorAll('.tarjeta'));
+      try { a.el.setPointerCapture(e.pointerId); } catch (err) {}
+      a.px = this.pasoPx();
+    }
+    const x = e.clientX;
+    a.m.push([x, e.timeStamp]);
+    while (a.m.length > 2 && e.timeStamp - a.m[0][1] > 100) a.m.shift();
+    const p = a.base - (x - a.x0) / a.px;
+    this.pp = p;
+    if (!this.escribe(p)) this.setState({ p });
+  }
+  suelta(e) {
+    const a = this.arr;
+    if (!a || e.pointerId !== a.id) return;
+    this.arr = null;
+    if (!a.activo) return;
+    this.acaba(a, e.timeStamp, false);
+  }
+  cancela(e) {
+    const a = this.arr;
+    if (!a || e.pointerId !== a.id) return;
+    this.arr = null;
+    if (!a.activo) return;
+    this.acaba(a, e.timeStamp, true);
+  }
+  acaba(a, ahora, cancelado) {
+    this.arrastrando = false;
+    this.ultimo = performance.now();
+    const u = this.pos() - a.ref;
+    let v = 0;
+    const m = a.m;
+    if (!cancelado && m.length >= 2 && ahora - m[m.length - 1][1] <= 100) {
+      const dt = m[m.length - 1][1] - m[0][1];
+      if (dt > 0) v = (m[m.length - 1][0] - m[0][0]) / dt;
+    }
+    let paso = 0;
+    if (cancelado) paso = Math.round(this.pos()) - a.ref;
+    else if (Math.abs(v) > 0.4) paso = v < 0 ? 1 : -1;
+    else if (Math.abs(u) > 0.25) paso = u > 0 ? 1 : -1;
+    const destino = a.ref + paso;
+    const curva = this.curvaSuelta || (this.curvaSuelta = bezier(0.16, 1, 0.3, 1));
+    this.ir(destino, paso || 1, 350, curva);
+  }
   renderVals() {
     if (!this.h) {
       this.h = {
-        toca: (e) => { this.x = e.clientX; },
-        suelta: (e) => {
-          const dx = e.clientX - this.x;
-          if (Math.abs(dx) > 40) this.mover(dx < 0 ? 1 : -1);
-        },
+        toca: (e) => this.toca(e),
+        mueve: (e) => this.mueve(e),
+        suelta: (e) => this.suelta(e),
+        cancela: (e) => this.cancela(e),
         anterior: () => this.mover(-1),
         siguiente: () => this.mover(1),
         alternar: () => this.setState({ andando: !this.state.andando }),
@@ -641,7 +886,7 @@ class Component extends DCLogic {
       andando,
       detenido: !andando,
       etiquetaPausa: andando ? 'Pausar galería' : 'Reproducir galería',
-      contador: (this.state.i + 1) + ' / 5'
+      contador: ''
     });
   }
 }
