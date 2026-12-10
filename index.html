@@ -16,9 +16,11 @@ a{color:#E9F7F8}a:hover{color:#7FE6EF}
 .btn:active,header nav a:active{transform:scale(.97);transition-duration:.1s}
 @media (hover:hover){.btn:hover{transform:translateY(-1px);opacity:.92}.btn:active{transform:scale(.97)}header nav a:hover{opacity:.8}}
 header nav a{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box}
-/* Entrada una sola vez: el estado oculto solo existe si JS puso .js-motion en <html> */
+/* Scroll suave al tocar enlaces internos (Ver propuesta, menú, cierre) */
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+/* Entradas: cada elemento se revela al aparecer y se repite cada vez que vuelve a pantalla. El estado oculto solo existe si JS puso .js-motion en <html> */
 .js-motion .entra,.js-motion .entra-p{opacity:0;transform:translateY(14px)}
-.js-motion .visto .entra,.js-motion .entra-p.vista-p,.js-motion .vista-p .entra-p{opacity:1;transform:none;transition:opacity .36s cubic-bezier(.16,1,.3,1),transform .36s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i,0) * 45ms)}
+.js-motion .entra.ve,.js-motion .entra-p.vista-p,.js-motion .vista-p .entra-p{opacity:1;transform:none;transition:opacity .36s cubic-bezier(.16,1,.3,1),transform .36s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i,0) * 45ms)}
 .js-motion .vista-p .entra-p.chip{transition-delay:calc(var(--i,0) * 30ms)}
 .js-motion .sello{opacity:0;transform:scale(1.15)}
 .js-motion .sello.vista-p{opacity:1;transform:none;transition:opacity .2s ease-out .15s,transform .26s cubic-bezier(.34,1.56,.64,1) .15s}
@@ -56,7 +58,7 @@ header nav a{display:inline-flex;align-items:center;min-height:44px;box-sizing:b
 }
 @media (prefers-reduced-motion:reduce){
 .js-motion .entra,.js-motion .entra-p,.js-motion .sello{transform:none !important;transition:opacity .15s linear !important;transition-delay:0s !important}
-.js-motion .visto .entra,.js-motion .entra-p.vista-p,.js-motion .vista-p .entra-p,.js-motion .sello.vista-p{transform:none !important;transition:opacity .15s linear !important;transition-delay:0s !important}
+.js-motion .entra.ve,.js-motion .entra-p.vista-p,.js-motion .vista-p .entra-p,.js-motion .sello.vista-p{transform:none !important;transition:opacity .15s linear !important;transition-delay:0s !important}
 .candado .arco,.js-motion .candado .arco,.js-motion .visto .candado .arco{transform:none !important;transition:none !important}
 .btn,header nav a{transition:opacity .15s !important}.btn:hover,.btn:active,header nav a:active{transform:none !important}
 }
@@ -621,20 +623,36 @@ class Component extends DCLogic {
       // Entradas: solo se ocultan si hay JS y IntersectionObserver; sin ellos todo queda visible.
       if (typeof IntersectionObserver !== 'undefined') {
         document.documentElement.classList.add('js-motion');
+        // Secciones y bloques [data-propio]: la clase se pone al entrar y se quita al salir del todo, así cada entrada se repite al volver.
         this.entrada = new IntersectionObserver((lista) => {
           for (const e of lista) {
-            // Si un salto de scroll se pasó de largo la sección, también se revela (queda visible al volver).
-            if (!e.isIntersecting && e.boundingClientRect.bottom > 0) continue;
-            const n = e.target;
-            this.entrada.unobserve(n);
-            if (n.tagName === 'SECTION') {
-              n.classList.add('visto');
-              if (n.id === 'manifiesto') this.contar(n);
-            } else n.classList.add('vista-p');
+            const n = e.target, cls = n.tagName === 'SECTION' ? 'visto' : 'vista-p';
+            if (e.isIntersecting && (e.intersectionRatio >= 0.14 || e.intersectionRect.height >= innerHeight * 0.35)) {
+              if (!n.classList.contains(cls)) { n.classList.add(cls); if (n.id === 'manifiesto') this.contar(n); }
+            } else if (!e.isIntersecting) n.classList.remove(cls);
           }
-        }, { threshold: 0.15 });
+        }, { threshold: [0, 0.15] });
         document.querySelectorAll('section').forEach((n) => this.entrada.observe(n));
         document.querySelectorAll('[data-propio]').forEach((n) => this.entrada.observe(n));
+        // Cada .entra se revela cuando él mismo aparece (no toda la sección): en secciones altas nada se anima fuera de la vista.
+        // Los que entran juntos conservan su cascada (--i); el que entra solo, sin retraso.
+        this.visibles = new Set();
+        this.ver = new IntersectionObserver((lista) => {
+          const nuevos = [];
+          for (const e of lista) {
+            const n = e.target;
+            if (e.isIntersecting && e.intersectionRatio >= 0.2) { if (!this.visibles.has(n)) nuevos.push(n); }
+            else if (!e.isIntersecting) { this.visibles.delete(n); n.classList.remove('ve'); }
+          }
+          if (!nuevos.length) return;
+          const iDe = (n) => parseFloat(getComputedStyle(n).getPropertyValue('--i')) || 0;
+          const base = Math.min(...nuevos.map(iDe));
+          for (const n of nuevos) {
+            n.style.transitionDelay = Math.min(6, Math.max(0, iDe(n) - base)) * 45 + 'ms';
+            this.visibles.add(n); n.classList.add('ve');
+          }
+        }, { threshold: [0, 0.2] });
+        document.querySelectorAll('.entra').forEach((n) => this.ver.observe(n));
       }
     } catch (err) { document.documentElement.classList.remove('js-motion'); }
     try {
@@ -691,12 +709,15 @@ class Component extends DCLogic {
     const el = sec.querySelector('[data-cuenta]');
     if (!el) return;
     const fin = parseInt(el.getAttribute('data-cuenta'), 10);
+    clearTimeout(this.tcuenta);
     let v = 0;
     el.textContent = '0';
     const paso = () => { v += 1; el.textContent = String(v); if (v < fin) this.tcuenta = setTimeout(paso, 70); };
     this.tcuenta = setTimeout(paso, 160);
   }
-  componentWillUnmount() { if (this.entrada) this.entrada.disconnect(); clearTimeout(this.tcuenta); if (this.vigia) this.vigia.disconnect(); if (this.juego) this.juego.disconnect(); clearInterval(this.reloj); if (this.faqOff) this.faqOff(); cancelAnimationFrame(this.cuadro); }
+  // Si un re-render reescribe clases, se reponen las de los elementos que siguen a la vista.
+  componentDidUpdate() { if (this.visibles) this.visibles.forEach((n) => n.classList.add('ve')); }
+  componentWillUnmount() { if (this.ver) this.ver.disconnect(); if (this.entrada) this.entrada.disconnect(); clearTimeout(this.tcuenta); if (this.vigia) this.vigia.disconnect(); if (this.juego) this.juego.disconnect(); clearInterval(this.reloj); if (this.faqOff) this.faqOff(); cancelAnimationFrame(this.cuadro); }
   // p es la posición continua del carrusel: todas las cartas recorren la misma curva cuadro a cuadro.
   // Durante el giro se escribe directo en las tarjetas (una sola escritura de style por tarjeta y cuadro,
   // solo transform/opacity/z-index/--v) y no se pasa por setState; al terminar se sincroniza el estado.
